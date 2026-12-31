@@ -649,5 +649,22 @@
     "source": "BGG · 2025",
     "bggId": 175549,
     "bestSource": "收藏者核对"
+  },
+  {
+    "id": "g40",
+    "name": "狂野骆驼",
+    "en": "Camel Up (Second Edition)",
+    "intro": "金字塔旁的骆驼赛开跑了！每次摇出一颗骰子，骆驼就会驮着背上的对手一起前进。趁早押中赛段冠军能赚更多金币，但两匹逆向奔跑的骆驼随时可能搅乱你的算盘。",
+    "type": "毛线",
+    "min": 3,
+    "max": 8,
+    "best": "5-6",
+    "minutes": "30–45",
+    "weight": 1.51,
+    "mode": "高分获胜",
+    "cover": "covers/40.webp",
+    "source": "BGG · 第二版",
+    "bestSource": "BGG · 第二版",
+    "bggId": 260605
   }
 ]
