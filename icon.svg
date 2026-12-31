@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<radialGradient id="bg" cx=".45" cy=".32" r=".77"><stop stop-color="#20505a"/><stop offset=".65" stop-color="#102632"/><stop offset="1" stop-color="#080f1b"/></radialGradient>
+<linearGradient id="gold" x2=".82" y2="1"><stop stop-color="#fff7d9"/><stop offset=".55" stop-color="#fcd18b"/><stop offset="1" stop-color="#c17a32"/></linearGradient>
+<linearGradient id="side" x2=".2" y2="1"><stop stop-color="#f6c679"/><stop offset=".65" stop-color="#d38d46"/><stop offset="1" stop-color="#9a5127"/></linearGradient>
+<linearGradient id="lid" x2=".25" y2="1"><stop stop-color="#fffef1"/><stop offset="1" stop-color="#ffe3aa"/></linearGradient>
+<path id="star" d="M0-34Q4-5 27 0Q4 4 0 34Q-4 4-27 0Q-4-5 0-34"/>
+<g id="pip"><ellipse rx="17" ry="19" cy="3" fill="#fff0af" opacity=".65"/><ellipse rx="17" ry="19" fill="#10202b"/></g>
+</defs>
+<path fill="url(#bg)" d="M0 0H512V512H0Z"/>
+<circle cx="256" cy="256" r="202" stroke="#fbd99d" stroke-opacity=".25" stroke-width="2" fill="none"/>
+<g fill="#ffe3a4"><use href="#star" transform="translate(99 111) scale(.94)"/><use href="#star" transform="translate(409 127) scale(.52)"/><use href="#star" transform="translate(400 404) scale(.8)"/></g>
+<path fill="#060e16" d="M256 101L423 196V371L256 468 89 371V196Z" opacity=".66"/>
+<g stroke="#0d202b" stroke-width="12" stroke-linejoin="round">
+<path d="M88 174 256 81 424 174 256 268Z" fill="url(#lid)"/>
+<path d="M88 174 256 268V454L101 368Q88 361 88 346Z" fill="url(#gold)"/>
+<path d="M424 174 256 268V454L411 368Q424 361 424 346Z" fill="url(#side)"/>
+</g>
+<g transform="translate(256 174) scale(1 .65)" fill="#112a34">
+<circle r="32" cy="-33"/><path d="M-20-12Q-64-15-72 15Q-74 29-38 24L-58 61Q-60 70-50 70H-18L0 48 18 70H50Q60 70 58 61L38 24Q74 29 72 15Q64-15 20-12Z"/>
+</g>
+<g transform="translate(171 313) skewY(29)"><use href="#pip" x="-33" y="-38"/><use href="#pip" x="33" y="38"/></g>
+<g transform="translate(340 313) skewY(-29)"><use href="#pip" x="-34" y="39"/><use href="#pip"/><use href="#pip" x="34" y="-39"/></g>
+</svg>

@@ -1,10 +1,10 @@
 function manage(){return '<section id="offline" class="panel" aria-label="离线资源"></section><div class="row">'+button('＋ 新增桌游','edit()','gold')+button('导出游戏 JSON','download(&quot;games.json&quot;,json(games))')+button('导出公开收藏','pack(false)')+button('完整私人备份','pack(true)')+button('导入 JSON / ZIP','document.getElementById(&quot;file&quot;).click()')+'<input type=file hidden id=file accept=".json,.zip" onchange="restore(this.files[0])"></div><p>修改仅保存在此浏览器。公开收藏包包含游戏和封面，私人备份另含本地战绩。请定期备份。</p>'+games.map(g=>'<div class="row panel"><div class="cover" style="width:48px">'+art(g,true)+'</div><strong class="grow">'+esc(g.name)+'</strong>'+button('编辑','edit('+ref(g)+')')+button('删除','removeGame('+ref(g)+')','red')+'</div>').join('')}
 function removeGame(g){if(confirm('从收藏中移除《'+g.name+'》？已有战绩仍保留。')){state.deleted.push(g.id);save()}}
 async function cover(file){
-let im=await createImageBitmap(file),c=document.createElement('canvas'),scale=Math.min(1,2000/Math.max(im.width,im.height))
+let im=await createImageBitmap(file),c=document.createElement('canvas'),scale=Math.min(1,864/Math.max(im.width,im.height))
 c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale))
 c.getContext("2d").drawImage(im,0,0,c.width,c.height);im.close()
-return c.toDataURL('image/webp',.91)}
+return c.toDataURL('image/webp',.84)}
 function edit(g={}){
 let num='type=number min=1'
 show('<h2>'+(g.id?'编辑资料':'新增桌游')+'</h2><form><div class="fields">'+field('name','中文名',g.name,'required')+field('en','外文名',g.en)+pick('type','分类',types,g.type)+pick('mode','默认计分',modes,g.mode)+field('min','最少人数',g.min,num)+field('max','最多人数',g.max,num)+field('best','最佳人数',g.best,'placeholder="如 3、6-8 或 4,6"')+field('minutes','预计分钟数或区间',g.minutes)+field('weight','BGG 重度',g.weight,num+' max=5 step=0.01')+pick('level','没有分数时使用',['未填写',...levels],g.level)+'<label class="wide">简介<textarea rows=4 name="intro">'+esc(g.intro)+'</textarea></label><label class="wide">选择或替换封面<input type=file accept="image/*" name=photo></label></div><div class="actions"><button class="gold">保存资料</button></div></form>')

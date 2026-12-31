@@ -68,7 +68,7 @@ function render(){
 games=[...new Map([...base,...Object.values(state.edits)].map(g=>[g.id,g])).values()].filter(g=>!state.deleted.includes(g.id))
 $('nav').innerHTML=labels.map((l,i)=>button(l,'tab='+i+';render()',tab===i?'active':'')).join('')
 $('#shelf').hidden=!!tab;$('#page').hidden=!tab
-if(tab){$('#page').innerHTML='<h2>'+labels[tab]+'</h2>'+[null,()=>historyView(state.logs),()=>stats(state.logs)+games.filter(g=>plays(g).length).sort((a,b)=>plays(b).length-plays(a).length).map(g=>'<div class="panel">'+esc(g.name)+stats(plays(g),true)+'</div>').join(''),manage][tab]();if(tab===3){paintOffline();if(service&&!progress?.busy)requestSync()};return}
+if(tab){$('#page').innerHTML='<h2>'+labels[tab]+'</h2>'+[null,()=>historyView(state.logs),statsPage,manage][tab]();if(tab===3){paintOffline();if(service&&!progress?.busy)requestSync()};return}
 let [t,n,l,p,o]=all('#filters select').map(x=>x.selectedIndex),best=$('#filters input').checked
 list=games.filter(g=>(g.name+' '+g.en).toLowerCase().includes($('#q').value.trim().toLowerCase())&&(!t||g.type===types[t-1])&&(!l||level(g)===([...levels,'未填写'])[l-1])&&(best?(n?fitsBest(g,n):!!bestRange(g.best)):(!n||g.max>=n&&(n===13||g.min<=n)))&&(!p||!!plays(g).length===(p===1)))
 if(o)list.sort((a,b)=>o===3?plays(b).length-plays(a).length:!a.weight-!b.weight||(a.weight-b.weight)*(o===1?1:-1))
@@ -126,10 +126,7 @@ return '<h1>'+esc(g.name)+'</h1><div class="english">'+esc(g.en)+'</div><div cla
 function show(s){modal.innerHTML=button('×','modal.close()','close')+s;modal.showModal();modal.scrollTop=0}
 function find(id){return games.find(g=>g.id===id)}
 function ref(g){return 'find(&quot;'+g.id+'&quot;)'}
-function detail(g){show('<div style="text-align:center"><div class="cover" style="width:fit-content;max-width:100%;margin:auto">'+art(g)+'</div>'+profile(g)+'<small>资料来源 · '+esc(g.source)+(g.best?'　最佳人数 · '+(g.source==='手动录入'?'手动录入':esc(g.bestSource||'BGG 2022')):'')+'</small><div class="actions">'+button('编辑资料','edit('+ref(g)+')')+button('＋ 记录对局','record('+ref(g)+')','gold')+'</div></div>'+stats(plays(g),true)+'<h3>历史对局</h3>'+historyView(plays(g)))}
-function stats(rs,single=false){
-let me=rs.flatMap(r=>r.players.filter(x=>x.name==='Chaiball').map(x=>({...x,win:r.result?r.result==='胜利':x.rank==1}))),scores=me.filter(x=>x.score!=='').map(x=>+x.score),min=rs.reduce((s,r)=>s+Number(r.minutes),0)
-return '<div class="row panel">'+(single?'':'收藏 '+games.length+' 款　已玩 '+new Set(rs.map(r=>r.game)).size+' 款　')+rs.length+' 局　'+(single?'平均 '+(rs.length?Math.round(min/rs.length):0):'累计 '+min)+' 分钟　Chaiball 胜率 '+(me.length?Math.round(me.filter(x=>x.win).length/me.length*100)+'%':'—')+(single&&scores.length?'　最高分 '+Math.max(...scores):'')+'</div>'}
+function detail(g){show('<div style="text-align:center"><div class="cover" style="width:fit-content;max-width:100%;margin:auto">'+art(g)+'</div>'+profile(g)+'<small>资料来源 · '+esc(g.source)+(g.best?'　最佳人数 · '+(g.source==='手动录入'?'手动录入':esc(g.bestSource||'BGG 2022')):'')+'</small><div class="actions">'+button('编辑资料','edit('+ref(g)+')')+button('＋ 记录对局','record('+ref(g)+')','gold')+'</div></div>'+stats(plays(g))+'<h3>历史对局</h3>'+historyView(plays(g)))}
 function historyView(rs){return [...rs].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>'<div class="panel"><div class="row"><strong class="grow">'+esc(find(r.game)?.name||r.title)+'</strong>'+esc(r.date)+' · '+r.minutes+' 分钟 '+esc(r.result)+'</div>'+[...r.players].sort((a,b)=>a.rank-b.rank).map(x=>'<div class="row"><span class="tag">'+(x.rank?'第 '+x.rank+' 名':'合作')+'</span><span class="grow">'+esc(x.name)+'</span>'+(x.score!==''?x.score+' 分':'')+'</div>').join('')+'<div class="row">'+button('编辑','editLog('+state.logs.indexOf(r)+')')+button('删除','removeLog('+state.logs.indexOf(r)+')','red')+'</div></div>').join('')||'<p>还没有对局。请在收藏馆选择游戏，记录第一局。</p>'}
 function editLog(i){let r=state.logs[i];record(find(r.game)||{name:r.title,id:r.game},r)}
 function removeLog(i){if(confirm('删除这场对局？')){state.logs.splice(i,1);modal.close();save()}}
@@ -137,10 +134,10 @@ function field(k,title,v='',attr=''){return '<label>'+title+'<input name="'+k+'"
 function pick(k,title,a,v){return '<label>'+title+'<select name="'+k+'">'+options(a,v)+'</select></label>'}
 function record(g,r={}){
 let now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset())
-show('<h2>'+esc(g.name)+' · 记录对局</h2><form><div class="fields">'+field('date','日期',r.date||now.toISOString().slice(0,10),'type=date required')+field('minutes','实际时长（分钟）',r.minutes,'type=number min=1 required')+pick('mode','计分方式',modes,r.mode||g.mode)+pick('result','团队结果',['胜利','失败'],r.result)+'</div><p>玩家姓名　 /　 分数　 /　 名次</p><div id="players"></div><datalist id="names">'+options([...new Set(['Chaiball',...state.logs.flatMap(r=>r.players.map(x=>x.name))])])+'</datalist>'+button('＋ 添加玩家','addPlayer()')+'<div class="actions"><button class="gold">保存对局</button></div></form>')
+show('<h2>'+esc(g.name)+' · 记录对局</h2><form><div class="fields">'+field('date','日期',r.date||now.toISOString().slice(0,10),'type=date required')+field('minutes','实际时长（分钟）',r.minutes,'type=number min=1 required')+pick('mode','计分方式',modes,r.mode||g.mode)+pick('result','团队结果',['胜利','失败'],r.result)+'</div><p>玩家姓名　 /　 分数　 /　 名次</p><div id="players"></div><datalist id="names">'+options(playerNames())+'</datalist>'+button('＋ 添加玩家','addPlayer()')+'<div class="actions"><button class="gold">保存对局</button></div></form>')
 let f=$('form'),m=f.elements.mode
 m.onchange=()=>{f.elements.result.parentNode.hidden=m.value!==modes[3];all('.player').forEach(el=>{let [a,b,c]=el.querySelectorAll('input');b.required=m.selectedIndex<2;c.required=m.selectedIndex===2;c.disabled=m.selectedIndex!==2;c.placeholder=c.disabled?'自动':'名次'})}
-;(r.players||[{name:'Chaiball'}]).forEach(addPlayer);m.onchange()
+;(r.players||[{name:chosenPlayer}]).forEach(addPlayer);m.onchange()
 f.onsubmit=e=>{e.preventDefault()
 let players=all('.player').map(el=>{let [a,b,c]=el.querySelectorAll('input');return {name:a.value.trim(),score:b.value,rank:c.value}})
 if(!players.length||players.some(x=>!x.name)||new Set(players.map(x=>x.name)).size!==players.length)return alert('请填写玩家姓名，姓名不能重复')

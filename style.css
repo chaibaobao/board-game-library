@@ -54,3 +54,24 @@ header{position:relative}
 #offline summary{cursor:pointer}
 #offline button:disabled{opacity:.55;cursor:default}
 .cover img.unavailable{display:grid;place-items:center;background:#282524;color:var(--gold);padding:10px;aspect-ratio:3/4;white-space:normal}
+.statFilters,.metrics,.honors{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.metrics>div,.honor{background:linear-gradient(130deg,#242831,#191c23);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.metrics strong{display:block;font-size:26px;color:var(--gold);font-weight:500;font-variant-numeric:tabular-nums}
+.honors{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.honor{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 9px;background:linear-gradient(130deg,#312a21,#201f20);border-color:#ebc6872a}
+.honor small{grid-column:1/-1;overflow-wrap:anywhere}
+.honor strong,.gameStats strong,.personal{overflow-wrap:anywhere}
+.honor span,.personal,.highlight{color:var(--gold)}
+.honor span{font-size:20px;font-variant-numeric:tabular-nums}
+.miniArt{width:44px;height:52px;display:grid;place-items:center}
+.miniArt img{max-height:52px;max-width:44px;border-radius:4px}
+.scores{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;table-layout:fixed;margin-top:12px}
+.scores :is(th,td){text-align:right;padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.scores :is(th,td):first-child{text-align:left;width:34%}
+.scores th,summary{font-weight:400;color:var(--mut)}
+summary{cursor:pointer}
+.gameStats .row{margin-top:0}
+.gameStats{padding:18px}
+#page h3{margin-top:24px}
+@media(max-width:600px){.metrics{grid-template-columns:1fr 1fr}.metrics>div,.honor,.gameStats{padding:12px}.scores{font-size:13px}.metrics strong{font-size:22px}.metrics,.statFilters,.honors{gap:8px}.statFilters select{padding:10px 7px}}

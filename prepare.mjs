@@ -10,6 +10,6 @@ for(const {cover} of JSON.parse(read('games.json'))){
 }
 const code=read('sw.js').toString().replace(/^const hashes = .* \/\/ generated/m,'const hashes = '+JSON.stringify(covers)+' // generated')
 const body=code.slice(code.indexOf('\n'))
-const id=sha(body+['games.json','index.html','app.js','manage.js','style.css','zip.js'].map(f=>sha(read(f))).join('')).slice(0,16)
+const id=sha(body+['games.json','index.html','app.js','manage.js','style.css','zip.js','stats.js','manifest.webmanifest','icon-32.png','icon-180.png','icon-192.png','icon-512.png','maskable-512.png'].map(f=>sha(read(f))).join('')).slice(0,16)
 writeFileSync(new URL('sw.js',import.meta.url),"const release = '"+id+"'"+body)
 console.log(id,Object.keys(covers).length)
