@@ -1,0 +1,92 @@
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],modal=$('dialog'),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;')
+const paths={search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',filter:'M3 7h5m4 0h9M3 17h11m4 0h3M8 4v6h4V4zM14 14v6h4v-6z',dice:'M3 3h18v18H3zM7 7h1m8 0h1m-5 5h.5M7 17h1m8 0h1',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',flow:'M7 3h10v18H7zM3 6v12M21 6v12',people:'M13 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 20q0-6 7-6t7 6M17 5q5 4 0 7M18 15q4 1 4 5',time:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',star:'M12 2l3 7 7 .5-5.5 5 1.5 7-6-4-6 4 1.5-7-5.5-5L9 9z'}
+const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
+all('i').forEach(e=>e.innerHTML=icon(e.dataset.i))
+let db,state,base,games,list=[],pos=0,tab=0,grid=false
+const labels=['收藏馆','对局记录','数据统计','管理'],levels=['轻度','中度','重度'],types=['德式','美式','毛线','其他'],modes=['高分获胜','低分获胜','手动排名','合作胜负'],uid=()=>crypto.randomUUID(),json=x=>JSON.stringify(x,null,2)
+const options=(a,v)=>a.map(x=>'<option '+(x==v?'selected':'')+'>'+esc(x)+'</option>').join('')
+const button=(s,act,c='')=>'<button type="button" class="'+c+'" onclick="'+act+'">'+s+'</button>'
+const level=g=>g.weight?levels[g.weight<2?0:g.weight<3.5?1:2]:g.level||'待核实'
+const plays=g=>state.logs.filter(r=>r.game===g.id)
+const img=g=>state.images[g.cover]||window.embedded?.[g.cover]||g.cover
+const art=g=>img(g)?'<img draggable="false" alt="'+esc(g.name)+'" src="'+esc(img(g))+'">':'<span>'+esc(g.name)+'</span>'
+const current=()=>list[pos]
+function save(){let t=db.transaction('data','readwrite');t.objectStore('data').put(state,'library');t.onabort=()=>alert('保存失败，请检查浏览器存储空间并导出备份。');render()}
+async function start(){
+base=window.initial||await (await fetch('games.json',{cache:'no-cache'})).json()
+let req=indexedDB.open('chaiball-library-v1',1)
+req.onupgradeneeded=()=>req.result.createObjectStore('data')
+req.onerror=()=>alert('请允许浏览器使用本地存储')
+req.onsuccess=()=>{db=req.result;let read=db.transaction('data').objectStore('data').get('library')
+read.onsuccess=()=>{state=read.result||{edits:{},deleted:[],images:{},logs:[]};render()}}
+}
+$('#filters').innerHTML=[['全部分类',...types],['全部人数',1,2,3,4,5,6,7,'8+'],['全部重度',...levels,'待核实'],['全部状态','已玩','未玩'],['收藏顺序','重度从低到高','重度从高到低','游玩最多']].map(a=>'<select aria-label="'+a[0]+'">'+options(a)+'</select>').join('')+'<label><input type="checkbox"> 仅最佳人数</label>'+button('重置','reset()')
+function reset(){all('#filters select').forEach(x=>x.selectedIndex=0);$('#filters input').checked=false;$('#q').value='';pos=0;render()}
+$('#filter').onclick=()=>{$('#filters').hidden=!$('#filters').hidden;$('#filter').classList.toggle('active',!$('#filters').hidden)}
+$('#q').oninput=$('#filters').onchange=()=>{pos=0;render()}
+$('#flow').onclick=()=>{grid=false;render()};$('#grid').onclick=()=>{grid=true;render()}
+$('#dice').title='随机选一款';$('#dice').onclick=()=>{if(list.length){grid=false;move(list.length===1?0:1+Math.floor(Math.random()*(list.length-1)))}}
+function render(){
+games=[...new Map([...base,...Object.values(state.edits)].map(g=>[g.id,g])).values()].filter(g=>!state.deleted.includes(g.id))
+$('nav').innerHTML=labels.map((l,i)=>button(l,'tab='+i+';render()',tab===i?'active':'')).join('')
+$('#shelf').hidden=!!tab;$('#page').hidden=!tab
+if(tab){$('#page').innerHTML='<h2>'+labels[tab]+'</h2>'+[null,()=>historyView(state.logs),()=>stats(state.logs)+games.filter(g=>plays(g).length).sort((a,b)=>plays(b).length-plays(a).length).map(g=>'<div class="panel">'+esc(g.name)+stats(plays(g),true)+'</div>').join(''),manage][tab]();return}
+let [t,n,l,p,o]=all('#filters select').map(x=>x.selectedIndex),best=$('#filters input').checked
+list=games.filter(g=>(g.name+' '+g.en).toLowerCase().includes($('#q').value.trim().toLowerCase())&&(!t||g.type===types[t-1])&&(!l||level(g)===([...levels,'待核实'])[l-1])&&(!n||(best?(n===8?g.best>=8:g.best==n):g.max>=n&&(n===8||g.min<=n)))&&(!p||!!plays(g).length===(p===1)))
+if(o)list.sort((a,b)=>o===3?plays(b).length-plays(a).length:!a.weight-!b.weight||(a.weight-b.weight)*(o===1?1:-1))
+$('#count').textContent=list.length+' 款桌游';$('#flow').classList.toggle('active',!grid);$('#grid').classList.toggle('active',grid)
+if(pos>=list.length)pos=0
+if(!list.length){$('#result').innerHTML='<div class="actions">没有匹配的桌游'+button('清空筛选','reset()')+'</div>';return}
+if(grid){$('#result').innerHTML='<div class="tiles">'+list.map((g,i)=>'<div>'+button(art(g),'pos='+i+';detail(current())','cover')+esc(g.name)+'</div>').join('')+'</div>';return}
+$('#result').innerHTML='<div id="stage">'+button('‹','move(-1)','arrow')+button('›','move(1)','arrow next')+'</div><div class="info"></div>'
+let stage=$('#stage'),x,y,block=false
+stage.onpointerdown=e=>{if(e.target.closest('.arrow'))return;x=e.clientX;y=e.clientY;e.target.setPointerCapture(e.pointerId)}
+stage.onpointerup=e=>{if(x==null)return;let d=x-e.clientX;if(Math.abs(d)>35&&Math.abs(d)>Math.abs(y-e.clientY)){block=true;move(Math.sign(d));setTimeout(()=>block=false,300)}x=null}
+stage.onpointercancel=()=>x=null
+stage.addEventListener('click',e=>{if(block)e.stopPropagation()},true)
+move(0)}
+function move(k){
+if(grid)return render()
+let n=list.length;if(!n)return;pos=(pos+k+n)%n
+let stage=$('#stage'),keep=[]
+for(let d=-Math.min(4,Math.floor((n-1)/2));d<=Math.min(4,Math.floor(n/2));d++){
+let j=(pos+d+n)%n,g=list[j],el=$('#slot'+j),a=Math.abs(d),sg=Math.sign(d)
+if(!el){el=document.createElement('button');el.className='cover';el.id='slot'+j;el.innerHTML=art(g);stage.append(el)}
+keep.push(el);el.onclick=()=>d?move(d):detail(g);el.tabIndex=a>3?-1:0
+el.style.cssText='--x:'+sg*[0,85,137,179,212][a]+'%;--s:'+ [1,.86,.74,.63,.52][a]+';--r:'+(-sg*[0,35,43,49,55][a])+'deg;--l:'+ [1,.81,.58,.4,.2][a]+';z-index:'+(8-a)+';opacity:'+(a===4?0:1)+';pointer-events:'+(a===4?'none':'auto')
+}
+all('#stage .cover').forEach(e=>{if(!keep.includes(e))e.remove()})
+$('.info').innerHTML='<div class="idx">'+String(pos+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')+'</div>'+profile(current())+'<div class="actions">'+button('查看详情 · '+plays(current()).length+' 局','detail(current())')+button('＋ 记录对局','record(current())','gold')+'</div>'
+}
+document.onkeydown=e=>{if(!tab&&!grid&&!modal.open&&!e.target.matches('input,select')&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)}
+function profile(g){return '<h1>'+esc(g.name)+'</h1><div class="english">'+esc(g.en)+'</div><div class="meta"><span class="tag">'+esc(g.type)+'</span><span><i>'+icon('people')+'</i>'+(!g.min?'人数待核实':g.min+(g.min==g.max?'':'–'+g.max)+' 人')+'</span><span><i>'+icon('star')+'</i>最佳 '+(g.best?g.best+' 人':'待核实')+'</span><span><i>'+icon('time')+'</i>'+(g.minutes?esc(g.minutes)+' 分钟':'时长待核实')+'</span><span style="color:'+(['#91d5ae','#efbd68','#f28f81'][levels.indexOf(level(g))]||'#aaa')+'">● '+esc(level(g))+' '+(g.weight?Number(g.weight).toFixed(2):'')+'</span></div><p>'+esc(g.intro)+'</p>'}
+function show(s){modal.innerHTML=button('×','modal.close()','close')+s;modal.showModal();modal.scrollTop=0}
+function find(id){return games.find(g=>g.id===id)}
+function ref(g){return 'find(&quot;'+g.id+'&quot;)'}
+function detail(g){show('<div style="text-align:center"><div class="cover" style="width:145px;margin:auto">'+art(g)+'</div>'+profile(g)+'<small>人数、时长与重度来源 · '+esc(g.source)+(g.best?'　最佳人数 · '+(g.source==='手动录入'?'手动录入':'BGG 2022'):'')+'</small><div class="actions">'+button('编辑资料','edit('+ref(g)+')')+button('＋ 记录对局','record('+ref(g)+')','gold')+'</div></div>'+stats(plays(g),true)+'<h3>历史对局</h3>'+historyView(plays(g)))}
+function stats(rs,single=false){
+let me=rs.flatMap(r=>r.players.filter(x=>x.name==='Chaiball').map(x=>({...x,win:r.result?r.result==='胜利':x.rank==1}))),scores=me.filter(x=>x.score!=='').map(x=>+x.score),min=rs.reduce((s,r)=>s+Number(r.minutes),0)
+return '<div class="row panel">'+(single?'':'收藏 '+games.length+' 款　已玩 '+new Set(rs.map(r=>r.game)).size+' 款　')+rs.length+' 局　'+(single?'平均 '+(rs.length?Math.round(min/rs.length):0):'累计 '+min)+' 分钟　Chaiball 胜率 '+(me.length?Math.round(me.filter(x=>x.win).length/me.length*100)+'%':'—')+(single&&scores.length?'　最高分 '+Math.max(...scores):'')+'</div>'}
+function historyView(rs){return [...rs].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>'<div class="panel"><div class="row"><strong class="grow">'+esc(find(r.game)?.name||r.title)+'</strong>'+esc(r.date)+' · '+r.minutes+' 分钟 '+esc(r.result)+'</div>'+[...r.players].sort((a,b)=>a.rank-b.rank).map(x=>'<div class="row"><span class="tag">'+(x.rank?'第 '+x.rank+' 名':'合作')+'</span><span class="grow">'+esc(x.name)+'</span>'+(x.score!==''?x.score+' 分':'')+'</div>').join('')+'<div class="row">'+button('编辑','editLog('+state.logs.indexOf(r)+')')+button('删除','removeLog('+state.logs.indexOf(r)+')','red')+'</div></div>').join('')||'<p>还没有对局。请在收藏馆选择游戏，记录第一局。</p>'}
+function editLog(i){let r=state.logs[i];record(find(r.game)||{name:r.title,id:r.game},r)}
+function removeLog(i){if(confirm('删除这场对局？')){state.logs.splice(i,1);modal.close();save()}}
+function field(k,title,v='',attr=''){return '<label>'+title+'<input name="'+k+'" value="'+esc(v)+'" '+attr+'></label>'}
+function pick(k,title,a,v){return '<label>'+title+'<select name="'+k+'">'+options(a,v)+'</select></label>'}
+function record(g,r={}){
+let now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset())
+show('<h2>'+esc(g.name)+' · 记录对局</h2><form><div class="fields">'+field('date','日期',r.date||now.toISOString().slice(0,10),'type=date required')+field('minutes','实际时长（分钟）',r.minutes,'type=number min=1 required')+pick('mode','计分方式',modes,r.mode||g.mode)+pick('result','团队结果',['胜利','失败'],r.result)+'</div><p>玩家姓名　 /　 分数　 /　 名次</p><div id="players"></div><datalist id="names">'+options([...new Set(['Chaiball',...state.logs.flatMap(r=>r.players.map(x=>x.name))])])+'</datalist>'+button('＋ 添加玩家','addPlayer()')+'<div class="actions"><button class="gold">保存对局</button></div></form>')
+let f=$('form'),m=f.elements.mode
+m.onchange=()=>{f.elements.result.parentNode.hidden=m.value!==modes[3];all('.player').forEach(el=>{let [a,b,c]=el.querySelectorAll('input');b.required=m.selectedIndex<2;c.required=m.selectedIndex===2;c.disabled=m.selectedIndex!==2;c.placeholder=c.disabled?'自动':'名次'})}
+;(r.players||[{name:'Chaiball'}]).forEach(addPlayer);m.onchange()
+f.onsubmit=e=>{e.preventDefault()
+let players=all('.player').map(el=>{let [a,b,c]=el.querySelectorAll('input');return {name:a.value.trim(),score:b.value,rank:c.value}})
+if(!players.length||players.some(x=>!x.name)||new Set(players.map(x=>x.name)).size!==players.length)return alert('请填写玩家姓名，姓名不能重复')
+for(let x of players){if(m.selectedIndex<2)x.rank=1+players.filter(y=>(y.score-x.score)*(m.selectedIndex?-1:1)>0).length
+if(m.selectedIndex===3)x.rank=''
+if(+x.rank>players.length)return alert('名次超出人数')}
+let obj={id:r.id||uid(),game:g.id,title:g.name,date:f.elements.date.value,minutes:+f.elements.minutes.value,mode:m.value,result:m.selectedIndex===3?f.elements.result.value:'',players}
+if(r.id)Object.assign(r,obj);else state.logs.unshift(obj)
+modal.close();save();if(!tab)detail(g)}
+}
+function addPlayer(x={}){$('#players').insertAdjacentHTML('beforeend','<div class="player"><input required list="names" placeholder="玩家" value="'+esc(x.name)+'"><input type=number step=any placeholder="分数" value="'+esc(x.score)+'"><input type=number min=1 value="'+esc(x.rank)+'">'+button('×','this.parentElement.remove()')+'</div>');$('form').elements.mode.onchange()}
+

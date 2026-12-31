@@ -1,0 +1,39 @@
+function manage(){return '<div class="row">'+button('＋ 新增桌游','edit()','gold')+button('导出游戏 JSON','download(&quot;games.json&quot;,json(games))')+button('导出公开收藏','pack(false)')+button('完整私人备份','pack(true)')+button('导入 JSON / ZIP','document.getElementById(&quot;file&quot;).click()')+'<input type=file hidden id=file accept=".json,.zip" onchange="restore(this.files[0])"></div><p>修改仅保存在此浏览器。公开收藏包包含游戏和封面，私人备份另含本地战绩。请定期备份。</p>'+games.map(g=>'<div class="row panel"><div class="cover" style="width:48px">'+art(g)+'</div><strong class="grow">'+esc(g.name)+'</strong>'+button('编辑','edit('+ref(g)+')')+button('删除','removeGame('+ref(g)+')','red')+'</div>').join('')}
+function removeGame(g){if(confirm('从收藏中移除《'+g.name+'》？已有战绩仍保留。')){state.deleted.push(g.id);save()}}
+async function cover(file){
+let im=await createImageBitmap(file),c=document.createElement('canvas'),w=c.width=1200,h=c.height=1600,ctx=c.getContext('2d')
+for(let z of [Math.max(w/im.width,h/im.height)*1.18,Math.min(w/im.width,h/im.height)]){
+ctx.filter=z===Math.min(w/im.width,h/im.height)?'none':'blur(32px) brightness(50%)'
+ctx.drawImage(im,(w-im.width*z)/2,(h-im.height*z)/2,im.width*z,im.height*z)}
+return c.toDataURL('image/webp',.91)}
+function edit(g={}){
+let num='type=number min=1'
+show('<h2>'+(g.id?'编辑资料':'新增桌游')+'</h2><form><div class="fields">'+field('name','中文名',g.name,'required')+field('en','外文名',g.en)+pick('type','分类',types,g.type)+pick('mode','默认计分',modes,g.mode)+field('min','最少人数',g.min,num)+field('max','最多人数',g.max,num)+field('best','最佳人数',g.best,num)+field('minutes','预计分钟数或区间',g.minutes)+field('weight','BGG 重度',g.weight,num+' max=5 step=0.01')+pick('level','没有分数时使用',['待核实',...levels],g.level)+'<label class="wide">简介<textarea rows=4 name="intro">'+esc(g.intro)+'</textarea></label><label class="wide">选择或替换封面<input type=file accept="image/*" name=photo></label></div><div class="actions"><button class="gold">保存资料</button></div></form>')
+$('form').onsubmit=async e=>{e.preventDefault();let {photo,...v}=Object.fromEntries(new FormData(e.target)),id=g.id||uid()
+if(!v.name.trim()||!!v.min!==!!v.max||+v.min>+v.max||v.best&&v.min&&(+v.best<+v.min||+v.best>+v.max))return alert('请检查名称及人数范围')
+let path=g.cover||''
+if(photo.size){path='covers/'+id+'.webp';try{state.images[path]=await cover(photo)}catch{return alert('无法读取图片')}}
+state.edits[id]={...g,...v,id,cover:path,source:['min','max','weight','minutes','best'].every(k=>String(g[k])===v[k])?g.source:'手动录入'}
+modal.close();save()}}
+function download(name,data){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+async function pack(priv){
+try{let files={'games.json':fflate.strToU8(json(games))}
+if(priv)files['private.json']=fflate.strToU8(json(state.logs))
+for(let g of games)if(g.cover){let r=await fetch(img(g));if(!r.ok)throw Error();files[g.cover]=new Uint8Array(await r.arrayBuffer())}
+download(priv?'Chaiball-private.zip':'collection.zip',fflate.zipSync(files,{level:0}))}catch{alert('封面读取失败，请从单文件版或网站导出。')}}
+async function restore(file){
+if(!file)return
+try{
+let z=file.name.endsWith('.zip')?fflate.unzipSync(new Uint8Array(await file.arrayBuffer()),{filter:f=>f.originalSize<30000000}):null
+let data=JSON.parse(z?fflate.strFromU8(z['games.json']):await file.text()),priv=z?.['private.json'],logs=priv?JSON.parse(fflate.strFromU8(priv)):state.logs,images={...state.images}
+if(!Array.isArray(data)||new Set(data.map(g=>g.id)).size!==data.length)throw Error()
+for(let g of data){
+if(!/^[a-z0-9-]+$/i.test(g.id)||typeof g.name!=='string'||!g.name||!types.includes(g.type)||!modes.includes(g.mode)||g.cover&&!/^covers\/[\w-]+\.webp$/.test(g.cover)||['min','max','best','weight'].some(k=>g[k]&&!Number.isFinite(+g[k])))throw Error()
+if(g.cover&&z){let blob=new Blob([z[g.cover]],{type:'image/webp'});await createImageBitmap(blob);images[g.cover]=await new Promise(resolve=>{let r=new FileReader;r.onload=()=>resolve(r.result);r.readAsDataURL(blob)})}}
+if(!Array.isArray(logs)||logs.some(r=>!Array.isArray(r.players)||typeof r.date!=='string'||!Number.isFinite(+r.minutes)||r.players.some(x=>!Number.isFinite(+x.score)||!Number.isFinite(+x.rank))))throw Error()
+if(!confirm('替换本地收藏，共 '+data.length+' 款。'+(priv?'将同时替换全部战绩。':'现有战绩保留。')))return
+state={logs,images,edits:Object.fromEntries(data.map(g=>[g.id,g])),deleted:base.filter(g=>!data.some(x=>x.id===g.id)).map(g=>g.id)}
+pos=0;save()
+}catch{alert('导入失败，请检查文件格式、封面和字段。')}finally{$('#file').value=''}}
+start().catch(()=>document.querySelector('main').textContent='本地请打开单文件版，或通过 HTTP 访问项目目录。')
+if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js')
