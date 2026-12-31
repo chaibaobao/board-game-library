@@ -14,7 +14,7 @@
 
 ## 增加和发布
 
-1. 在管理页新增或编辑，选择图片后按原比例居中，空余区域使用模糊背景，输出 1200 × 1600 WebP。可以先不填未知字段。
+1. 在管理页新增或编辑，选择图片后保留原始宽高比，转为 WebP，长边最多 2000 像素，小图不放大。可以先不填未知字段。
 2. 仅文字变化可以导出 games.json。图片有变化请导出「公开收藏」，解压后以 games.json 和 covers/ 更新仓库同名文件。JSON 单独导入不含图片，需保证图片路径已存在。保持游戏 id 不变以关联战绩。
 3. 每次更新将 sw.js 第一行版本号递增。提交到 main，等待 Pages 发布，联网打开并在缓存完成后刷新。管理页改过的本地条目优先于线上资料，要使用新版本可导入新版公开包，战绩保留。
 4. 也可以直接编辑 games.json，沿用已有字段。id 使用不重复的字母数字或短横线。weight 留空时可填写 level 为轻度、中度或重度。分类为个人整理，不是 BGG 官方分类。
@@ -24,5 +24,5 @@
 
 - 按 BGG 编号匹配 [2025 年数据集](https://www.kaggle.com/datasets/chik0di/board-games-dataset-complete-features) 的人数、时间和复杂度，缺失时采用 [2022 年 BGG 历史数据](https://www.kaggle.com/datasets/threnjen/board-games-database-from-boardgamegeek) 的人数、厂商时长和重度。最佳人数来自后者的 BestPlayers 单一推荐值。年份指数据集版本，非实时数据，分数保留两位。具体编号见 games.json。
 - [冰冷的她醒来之前](https://gamemarket.jp/game/177382)、《瞎掰王》、[血与刃的白蔷薇](https://www.186996.com/Boardgame/BladesRose.html) 的人数和时长为非 BGG 资料。没有核实的项目保留空值。屁着先知暂按《屁者先知》介绍，葡萄酒庄园按 Essential Edition，情书及七大奇迹按早期版，骇浪求生按 Lifeboat，风声按 The Message。
-- sources.tsv 列出原图链接和尺寸。封面仅作收藏识别，权利归各发行方和原作者。部分为英文版、其他版次或低分辨率图。未配图的游戏显示名称。备份压缩使用 fflate，许可见 fflate-LICENSE.txt。
+- sources.tsv 列出原图链接和尺寸。封面仅作收藏识别，权利归各发行方和原作者。39 张均来自 BGG 图片服务器，按编号从 [BGG Data Full](https://www.kaggle.com/datasets/sylvainballerini/bgg-data-full) 与历史快照匹配。图片按原始比例适配屏幕，不代表盒子的实际厘米尺寸。部分为英文版、其他版次、盒装实拍或低分辨率图。未配图的游戏显示名称。备份压缩使用 fflate，许可见 fflate-LICENSE.txt。
 

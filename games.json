@@ -123,9 +123,9 @@
     "minutes": "10–20",
     "weight": "",
     "mode": "高分获胜",
-    "cover": "",
+    "cover": "covers/8.webp",
     "source": "规则资料",
-    "bggId": null
+    "bggId": 326054
   },
   {
     "id": "g9",
@@ -235,9 +235,9 @@
     "minutes": "",
     "weight": "",
     "mode": "高分获胜",
-    "cover": "",
+    "cover": "covers/15.webp",
     "source": "待核实",
-    "bggId": null
+    "bggId": 397449
   },
   {
     "id": "g16",
@@ -283,9 +283,9 @@
     "minutes": "",
     "weight": "",
     "mode": "手动排名",
-    "cover": "",
+    "cover": "covers/18.webp",
     "source": "待核实",
-    "bggId": null
+    "bggId": 426536
   },
   {
     "id": "g19",
@@ -397,7 +397,7 @@
     "mode": "高分获胜",
     "cover": "covers/25.webp",
     "source": "规则资料",
-    "bggId": null
+    "bggId": 383053
   },
   {
     "id": "g26",
@@ -525,7 +525,7 @@
     "mode": "手动排名",
     "cover": "covers/33.webp",
     "source": "规则资料",
-    "bggId": null
+    "bggId": 400566
   },
   {
     "id": "g34",
@@ -573,7 +573,7 @@
     "mode": "手动排名",
     "cover": "covers/36.webp",
     "source": "待核实",
-    "bggId": null
+    "bggId": 343282
   },
   {
     "id": "g37",

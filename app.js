@@ -37,7 +37,7 @@ if(o)list.sort((a,b)=>o===3?plays(b).length-plays(a).length:!a.weight-!b.weight|
 $('#count').textContent=list.length+' 款桌游';$('#flow').classList.toggle('active',!grid);$('#grid').classList.toggle('active',grid)
 if(pos>=list.length)pos=0
 if(!list.length){$('#result').innerHTML='<div class="actions">没有匹配的桌游'+button('清空筛选','reset()')+'</div>';return}
-if(grid){$('#result').innerHTML='<div class="tiles">'+list.map((g,i)=>'<div>'+button(art(g),'pos='+i+';detail(current())','cover')+esc(g.name)+'</div>').join('')+'</div>';return}
+if(grid){$('#result').innerHTML='<div class="tiles">'+list.map((g,i)=>'<div><div class="tileArt">'+button(art(g),'pos='+i+';detail(current())','cover')+'</div>'+esc(g.name)+'</div>').join('')+'</div>';return}
 $('#result').innerHTML='<div id="stage">'+button('‹','move(-1)','arrow')+button('›','move(1)','arrow next')+'</div><div class="info"></div>'
 let stage=$('#stage'),x,y,block=false
 stage.onpointerdown=e=>{if(e.target.closest('.arrow'))return;x=e.clientX;y=e.clientY;e.target.setPointerCapture(e.pointerId)}
@@ -45,6 +45,23 @@ stage.onpointerup=e=>{if(x==null)return;let d=x-e.clientX;if(Math.abs(d)>35&&Mat
 stage.onpointercancel=()=>x=null
 stage.addEventListener('click',e=>{if(block)e.stopPropagation()},true)
 move(0)}
+
+function arrange(){
+let items=all('#stage .cover')
+if(!items.length)return
+let center
+for(let el of items){
+let im=el.querySelector('img'),r=im?.naturalHeight?im.naturalWidth/im.naturalHeight:.75
+let w=Math.min(1.56,1.33*r,Math.sqrt(1.5*r))
+el.style.setProperty('--width',w)
+el.style.aspectRatio=String(r)
+if(el.dataset.d==='0')center=w
+}
+for(let el of items){
+let d=Number(el.dataset.d),a=Math.abs(d),w=Number(el.style.getPropertyValue('--width'))
+let x=Math.sign(d)*(center/2+[0,.355,.88,1.31,1.75][a]+(w-1)*[0,.22,.18,.13,.1][a])
+el.style.setProperty('--x','calc(var(--box) * '+x+')')
+}}
 function move(k){
 if(grid)return render()
 let n=list.length;if(!n)return;pos=(pos+k+n)%n
@@ -52,10 +69,10 @@ let stage=$('#stage'),keep=[]
 for(let d=-Math.min(4,Math.floor((n-1)/2));d<=Math.min(4,Math.floor(n/2));d++){
 let j=(pos+d+n)%n,g=list[j],el=$('#slot'+j),a=Math.abs(d),sg=Math.sign(d)
 if(!el){el=document.createElement('button');el.className='cover';el.id='slot'+j;el.innerHTML=art(g);stage.append(el)}
-keep.push(el);el.onclick=()=>d?move(d):detail(g);el.tabIndex=a>3?-1:0
-el.style.cssText='--x:'+sg*[0,85,137,179,212][a]+'%;--s:'+ [1,.86,.74,.63,.52][a]+';--r:'+(-sg*[0,35,43,49,55][a])+'deg;--l:'+ [1,.81,.58,.4,.2][a]+';z-index:'+(8-a)+';opacity:'+(a===4?0:1)+';pointer-events:'+(a===4?'none':'auto')
+el.dataset.d=d;let image=el.querySelector('img');if(image)image.onload=arrange;keep.push(el);el.onclick=()=>d?move(d):detail(g);el.tabIndex=a>3?-1:0
+el.style.cssText='--s:'+ [1,.86,.74,.63,.52][a]+';--r:'+(-sg*[0,35,43,49,55][a])+'deg;--l:'+ [1,.81,.58,.4,.2][a]+';z-index:'+(8-a)+';opacity:'+(a===4?0:1)+';pointer-events:'+(a===4?'none':'auto')
 }
-all('#stage .cover').forEach(e=>{if(!keep.includes(e))e.remove()})
+all('#stage .cover').forEach(e=>{if(!keep.includes(e))e.remove()});arrange()
 $('.info').innerHTML='<div class="idx">'+String(pos+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')+'</div>'+profile(current())+'<div class="actions">'+button('查看详情 · '+plays(current()).length+' 局','detail(current())')+button('＋ 记录对局','record(current())','gold')+'</div>'
 }
 document.onkeydown=e=>{if(!tab&&!grid&&!modal.open&&!e.target.matches('input,select')&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)}
@@ -63,7 +80,7 @@ function profile(g){return '<h1>'+esc(g.name)+'</h1><div class="english">'+esc(g
 function show(s){modal.innerHTML=button('×','modal.close()','close')+s;modal.showModal();modal.scrollTop=0}
 function find(id){return games.find(g=>g.id===id)}
 function ref(g){return 'find(&quot;'+g.id+'&quot;)'}
-function detail(g){show('<div style="text-align:center"><div class="cover" style="width:145px;margin:auto">'+art(g)+'</div>'+profile(g)+'<small>人数、时长与重度来源 · '+esc(g.source)+(g.best?'　最佳人数 · '+(g.source==='手动录入'?'手动录入':'BGG 2022'):'')+'</small><div class="actions">'+button('编辑资料','edit('+ref(g)+')')+button('＋ 记录对局','record('+ref(g)+')','gold')+'</div></div>'+stats(plays(g),true)+'<h3>历史对局</h3>'+historyView(plays(g)))}
+function detail(g){show('<div style="text-align:center"><div class="cover" style="width:fit-content;max-width:100%;margin:auto">'+art(g)+'</div>'+profile(g)+'<small>人数、时长与重度来源 · '+esc(g.source)+(g.best?'　最佳人数 · '+(g.source==='手动录入'?'手动录入':'BGG 2022'):'')+'</small><div class="actions">'+button('编辑资料','edit('+ref(g)+')')+button('＋ 记录对局','record('+ref(g)+')','gold')+'</div></div>'+stats(plays(g),true)+'<h3>历史对局</h3>'+historyView(plays(g)))}
 function stats(rs,single=false){
 let me=rs.flatMap(r=>r.players.filter(x=>x.name==='Chaiball').map(x=>({...x,win:r.result?r.result==='胜利':x.rank==1}))),scores=me.filter(x=>x.score!=='').map(x=>+x.score),min=rs.reduce((s,r)=>s+Number(r.minutes),0)
 return '<div class="row panel">'+(single?'':'收藏 '+games.length+' 款　已玩 '+new Set(rs.map(r=>r.game)).size+' 款　')+rs.length+' 局　'+(single?'平均 '+(rs.length?Math.round(min/rs.length):0):'累计 '+min)+' 分钟　Chaiball 胜率 '+(me.length?Math.round(me.filter(x=>x.win).length/me.length*100)+'%':'—')+(single&&scores.length?'　最高分 '+Math.max(...scores):'')+'</div>'}

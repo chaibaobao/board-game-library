@@ -1,10 +1,9 @@
 function manage(){return '<div class="row">'+button('＋ 新增桌游','edit()','gold')+button('导出游戏 JSON','download(&quot;games.json&quot;,json(games))')+button('导出公开收藏','pack(false)')+button('完整私人备份','pack(true)')+button('导入 JSON / ZIP','document.getElementById(&quot;file&quot;).click()')+'<input type=file hidden id=file accept=".json,.zip" onchange="restore(this.files[0])"></div><p>修改仅保存在此浏览器。公开收藏包包含游戏和封面，私人备份另含本地战绩。请定期备份。</p>'+games.map(g=>'<div class="row panel"><div class="cover" style="width:48px">'+art(g)+'</div><strong class="grow">'+esc(g.name)+'</strong>'+button('编辑','edit('+ref(g)+')')+button('删除','removeGame('+ref(g)+')','red')+'</div>').join('')}
 function removeGame(g){if(confirm('从收藏中移除《'+g.name+'》？已有战绩仍保留。')){state.deleted.push(g.id);save()}}
 async function cover(file){
-let im=await createImageBitmap(file),c=document.createElement('canvas'),w=c.width=1200,h=c.height=1600,ctx=c.getContext('2d')
-for(let z of [Math.max(w/im.width,h/im.height)*1.18,Math.min(w/im.width,h/im.height)]){
-ctx.filter=z===Math.min(w/im.width,h/im.height)?'none':'blur(32px) brightness(50%)'
-ctx.drawImage(im,(w-im.width*z)/2,(h-im.height*z)/2,im.width*z,im.height*z)}
+let im=await createImageBitmap(file),c=document.createElement('canvas'),scale=Math.min(1,2000/Math.max(im.width,im.height))
+c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale))
+c.getContext("2d").drawImage(im,0,0,c.width,c.height);im.close()
 return c.toDataURL('image/webp',.91)}
 function edit(g={}){
 let num='type=number min=1'
