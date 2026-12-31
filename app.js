@@ -30,7 +30,7 @@ return !!best&&(n===13?best.max>=13:best.counts.has(n))
 }
 const plays=g=>state.logs.filter(r=>r.game===g.id)
 const img=g=>state.images[g.cover]||window.embedded?.[g.cover]||g.cover
-const art=g=>img(g)?'<img class="'+({768834:'catBox',449455:'incaBox',718498:'coldBox',617282:'boatBox'}[g.coverVersion]||'')+'" draggable="false" alt="'+esc(g.name)+'" src="'+esc(img(g))+'">':'<span>'+esc(g.name)+'</span>'
+const art=g=>img(g)?'<img draggable="false" alt="'+esc(g.name)+'" src="'+esc(img(g))+'">':'<span>'+esc(g.name)+'</span>'
 const current=()=>list[pos]
 const legacyDefaults={"g1":{"weight":1.78},"g3":{"best":3,"weight":3.07},"g4":{"weight":4},"g5":{"weight":4.23},"g6":{"best":3,"weight":3.87},"g7":{"weight":2},"g8":{"minutes":"10–20"},"g9":{"best":7},"g10":{"weight":1.96},"g11":{"weight":1.73},"g12":{"best":4,"weight":2.89},"g13":{"weight":3.79},"g16":{"best":5,"weight":1.72},"g17":{"best":6,"weight":1.83},"g19":{"minutes":"30","weight":1.5},"g20":{"best":6},"g21":{"best":6,"weight":1.16},"g23":{"weight":1.73},"g24":{"best":5},"g25":{"minutes":"30"},"g26":{"weight":2.15},"g27":{"weight":1.95},"g29":{"weight":1.3},"g32":{"minutes":"60","weight":2.46},"g33":{"minutes":"20"},"g35":{"best":6,"weight":1.26},"g37":{"best":6,"weight":1.12},"g38":{"minutes":"15","weight":1},"g39":{"weight":2.1}}
 function migrateCategory(g){
