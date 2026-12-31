@@ -1,4 +1,4 @@
-function manage(){return '<div class="row">'+button('＋ 新增桌游','edit()','gold')+button('导出游戏 JSON','download(&quot;games.json&quot;,json(games))')+button('导出公开收藏','pack(false)')+button('完整私人备份','pack(true)')+button('导入 JSON / ZIP','document.getElementById(&quot;file&quot;).click()')+'<input type=file hidden id=file accept=".json,.zip" onchange="restore(this.files[0])"></div><p>修改仅保存在此浏览器。公开收藏包包含游戏和封面，私人备份另含本地战绩。请定期备份。</p>'+games.map(g=>'<div class="row panel"><div class="cover" style="width:48px">'+art(g)+'</div><strong class="grow">'+esc(g.name)+'</strong>'+button('编辑','edit('+ref(g)+')')+button('删除','removeGame('+ref(g)+')','red')+'</div>').join('')}
+function manage(){return '<section id="offline" class="panel" aria-label="离线资源"></section><div class="row">'+button('＋ 新增桌游','edit()','gold')+button('导出游戏 JSON','download(&quot;games.json&quot;,json(games))')+button('导出公开收藏','pack(false)')+button('完整私人备份','pack(true)')+button('导入 JSON / ZIP','document.getElementById(&quot;file&quot;).click()')+'<input type=file hidden id=file accept=".json,.zip" onchange="restore(this.files[0])"></div><p>修改仅保存在此浏览器。公开收藏包包含游戏和封面，私人备份另含本地战绩。请定期备份。</p>'+games.map(g=>'<div class="row panel"><div class="cover" style="width:48px">'+art(g,true)+'</div><strong class="grow">'+esc(g.name)+'</strong>'+button('编辑','edit('+ref(g)+')')+button('删除','removeGame('+ref(g)+')','red')+'</div>').join('')}
 function removeGame(g){if(confirm('从收藏中移除《'+g.name+'》？已有战绩仍保留。')){state.deleted.push(g.id);save()}}
 async function cover(file){
 let im=await createImageBitmap(file),c=document.createElement('canvas'),scale=Math.min(1,2000/Math.max(im.width,im.height))
@@ -37,5 +37,93 @@ if(!confirm('替换本地收藏，共 '+data.length+' 款。'+(priv?'将同时�
 state={logs,images,edits:Object.fromEntries(data.map(g=>[g.id,g])),deleted:base.filter(g=>!data.some(x=>x.id===g.id)).map(g=>g.id)}
 pos=0;save()
 }catch{alert('导入失败，请检查文件格式、封面和字段。')}finally{$('#file').value=''}}
-start().catch(()=>document.querySelector('main').textContent='本地请打开单文件版，或通过 HTTP 访问项目目录。')
-if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js')
+let progress=null,registration,repeat,refreshTimer,attempt=0
+const standalone=!!window.embedded
+const service=!standalone&&window.isSecureContext&&'serviceWorker' in navigator?navigator.serviceWorker:null
+function paintOffline(){
+  const panel=$('#offline')
+  if(!panel||!base)return
+  const total=progress?.total??base.length
+  const missing=progress?.missing||[]
+  const done=standalone?total:progress?total-missing.length:0
+  const online=navigator.onLine
+  const complete=standalone||progress&&done===total
+  const message=standalone?'封面已嵌入单文件版':!service?'当前环境不支持离线缓存':cacheError?cacheError:
+    !progress?'正在准备离线资源…':complete?'全部封面已保存，可离线浏览':!online?'已离线，联网后自动继续':
+    progress.busy?(progress.pass>1?'正在重试未完成的封面':'正在保存封面'):'部分封面尚未保存，将自动重试'
+  const percent=total?Math.floor(done*100/total):100
+  panel.innerHTML='<div class="row"><strong class="grow">离线资源</strong><span class="tag">'+(online?'在线':'离线')+'</span></div>'+
+    '<div class="row"><span class="grow">公开收藏封面</span><strong>'+done+' / '+total+'　'+percent+'%</strong></div>'+
+    '<progress max="100" value="'+percent+'" aria-label="封面下载进度"></progress>'+
+    '<div class="row"><span role="status" class="grow">'+esc(message)+'</span>'+
+    (service?'<button id="retryCache" '+(!online||progress?.busy&& !cacheError?'disabled':'')+'>'+(complete?'检查缓存':'重试下载')+'</button>':'')+'</div>'+
+    (progress?.stale?'<small>其中 '+progress.stale+' 张暂时使用旧版封面。</small>':'')+
+    (missing.length&&!progress.busy?'<details><summary>未完成的封面（'+missing.length+'）</summary>'+missing.map(path=>esc(base.find(g=>g.cover===path)?.name||path)).join('、')+'</details>':'')
+  const btn=$('#retryCache')
+  if(btn)btn.onclick=()=>{attempt=0;if(cacheError||!registration)installCache();else requestSync(true)}
+}
+let cacheError=''
+function requestSync(force=false){
+  const worker=service?.controller||registration?.active
+  if(worker)worker.postMessage(force?'retry':'sync')
+  else if(service&&navigator.onLine)installCache()
+}
+async function installCache(){
+  if(!service)return
+  cacheError=''
+  paintOffline()
+  try{
+    registration=await service.register('./sw.js',{updateViaCache:'none'})
+    const watch=worker=>worker?.addEventListener('statechange',()=>{
+      if(worker.state==='redundant'&&!service.controller){cacheError='离线资源安装失败，请联网重试';paintOffline()}
+    })
+    watch(registration.installing)
+    registration.onupdatefound=()=>watch(registration.installing)
+    await service.ready
+    requestSync()
+  }catch{cacheError='无法启用离线缓存，请检查网络和浏览器存储权限';paintOffline()}
+}
+function reloadCover(url,updated=false){
+  for(const el of all('img')){
+    if(el.src!==url||!el.complete||el.naturalWidth&&!updated)continue
+    el.src=url
+  }
+}
+if(service){
+  service.addEventListener('message',e=>{
+    const msg=e.data
+    if(msg?.kind==='ready'){requestSync();return}
+    if(msg?.kind==='saved'){
+      reloadCover(msg.url,msg.updated)
+      if(progress&&!progress.busy&&progress.missing.length){
+        clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>requestSync(),500)
+      }
+    }
+    if(msg?.kind==='storageError'){cacheError='缓存写入失败，请检查剩余空间';paintOffline()}
+    if(msg?.kind!=='progress')return
+    cacheError='';progress=msg;paintOffline();clearTimeout(repeat)
+    if(!msg.missing.length)attempt=0
+    else if(!msg.busy&&navigator.onLine)repeat=setTimeout(()=>requestSync(),Math.min(300000,30000*2**attempt++))
+  })
+  service.addEventListener('controllerchange',()=>requestSync())
+  window.addEventListener('online',()=>{attempt=0;paintOffline();requestSync(true)})
+  window.addEventListener('offline',()=>{clearTimeout(repeat);paintOffline()})
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)requestSync()})
+  document.addEventListener('error',e=>{
+    const el=e.target
+    if(!(el instanceof HTMLImageElement)||!el.src.startsWith(new URL('covers/',location.href).href))return
+    el.classList.add('unavailable')
+    if(progress&&!progress.busy&&!progress.missing.length){
+      clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>requestSync(),1000)
+    }
+  },true)
+  document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)e.target.classList.remove('unavailable')},true)
+}
+async function launch(){
+  if(service){
+    const installing=installCache()
+    if(!service.controller)await Promise.race([installing,new Promise(resolve=>setTimeout(resolve,1200))])
+  }
+  await start()
+}
+launch().catch(()=>document.querySelector('main').textContent='游戏资料尚未下载，请联网刷新。本地使用请打开单文件版。')

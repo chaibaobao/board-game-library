@@ -30,7 +30,7 @@ return !!best&&(n===13?best.max>=13:best.counts.has(n))
 }
 const plays=g=>state.logs.filter(r=>r.game===g.id)
 const img=g=>state.images[g.cover]||window.embedded?.[g.cover]||g.cover
-const art=g=>img(g)?'<img draggable="false" alt="'+esc(g.name)+'" src="'+esc(img(g))+'">':'<span>'+esc(g.name)+'</span>'
+const art=(g,lazy=false)=>img(g)?'<img '+(lazy?'loading="lazy" ':'')+'draggable="false" alt="'+esc(g.name)+'" src="'+esc(img(g))+'">':'<span>'+esc(g.name)+'</span>'
 const current=()=>list[pos]
 const legacyDefaults={"g1":{"weight":1.78},"g3":{"best":3,"weight":3.07},"g4":{"weight":4},"g5":{"weight":4.23},"g6":{"best":3,"weight":3.87},"g7":{"weight":2},"g8":{"minutes":"10–20"},"g9":{"best":7},"g10":{"weight":1.96},"g11":{"weight":1.73},"g12":{"best":4,"weight":2.89},"g13":{"weight":3.79},"g16":{"best":5,"weight":1.72},"g17":{"best":6,"weight":1.83},"g19":{"minutes":"30","weight":1.5},"g20":{"best":6},"g21":{"best":6,"weight":1.16},"g23":{"weight":1.73},"g24":{"best":5},"g25":{"minutes":"30"},"g26":{"weight":2.15},"g27":{"weight":1.95},"g29":{"weight":1.3},"g32":{"minutes":"60","weight":2.46},"g33":{"minutes":"20"},"g35":{"best":6,"weight":1.26},"g37":{"best":6,"weight":1.12},"g38":{"minutes":"15","weight":1},"g39":{"weight":2.1}}
 function migrateCategory(g){
@@ -68,14 +68,14 @@ function render(){
 games=[...new Map([...base,...Object.values(state.edits)].map(g=>[g.id,g])).values()].filter(g=>!state.deleted.includes(g.id))
 $('nav').innerHTML=labels.map((l,i)=>button(l,'tab='+i+';render()',tab===i?'active':'')).join('')
 $('#shelf').hidden=!!tab;$('#page').hidden=!tab
-if(tab){$('#page').innerHTML='<h2>'+labels[tab]+'</h2>'+[null,()=>historyView(state.logs),()=>stats(state.logs)+games.filter(g=>plays(g).length).sort((a,b)=>plays(b).length-plays(a).length).map(g=>'<div class="panel">'+esc(g.name)+stats(plays(g),true)+'</div>').join(''),manage][tab]();return}
+if(tab){$('#page').innerHTML='<h2>'+labels[tab]+'</h2>'+[null,()=>historyView(state.logs),()=>stats(state.logs)+games.filter(g=>plays(g).length).sort((a,b)=>plays(b).length-plays(a).length).map(g=>'<div class="panel">'+esc(g.name)+stats(plays(g),true)+'</div>').join(''),manage][tab]();if(tab===3){paintOffline();if(service&&!progress?.busy)requestSync()};return}
 let [t,n,l,p,o]=all('#filters select').map(x=>x.selectedIndex),best=$('#filters input').checked
 list=games.filter(g=>(g.name+' '+g.en).toLowerCase().includes($('#q').value.trim().toLowerCase())&&(!t||g.type===types[t-1])&&(!l||level(g)===([...levels,'未填写'])[l-1])&&(best?(n?fitsBest(g,n):!!bestRange(g.best)):(!n||g.max>=n&&(n===13||g.min<=n)))&&(!p||!!plays(g).length===(p===1)))
 if(o)list.sort((a,b)=>o===3?plays(b).length-plays(a).length:!a.weight-!b.weight||(a.weight-b.weight)*(o===1?1:-1))
 $('#count').textContent=list.length+' 款桌游';$('#flow').classList.toggle('active',!grid);$('#grid').classList.toggle('active',grid)
 if(pos>=list.length)pos=0
 if(!list.length){$('#result').innerHTML='<div class="actions">没有匹配的桌游'+button('清空筛选','reset()')+'</div>';return}
-if(grid){$('#result').innerHTML='<div class="tiles">'+list.map((g,i)=>'<div><div class="tileArt">'+button(art(g),'pos='+i+';detail(current())','cover')+'</div>'+esc(g.name)+'</div>').join('')+'</div>';return}
+if(grid){$('#result').innerHTML='<div class="tiles">'+list.map((g,i)=>'<div><div class="tileArt">'+button(art(g,true),'pos='+i+';detail(current())','cover')+'</div>'+esc(g.name)+'</div>').join('')+'</div>';return}
 $('#result').innerHTML='<div id="stage">'+button('‹','move(-1)','arrow')+button('›','move(1)','arrow next')+'</div><div class="info"></div>'
 let stage=$('#stage'),x,y,block=false
 stage.onpointerdown=e=>{if(e.target.closest('.arrow'))return;x=e.clientX;y=e.clientY;e.target.setPointerCapture(e.pointerId)}
