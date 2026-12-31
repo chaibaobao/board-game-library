@@ -12,7 +12,7 @@ $('form').onsubmit=async e=>{e.preventDefault();let {photo,...v}=Object.fromEntr
 if(!v.name.trim()||!!v.min!==!!v.max||+v.min>+v.max||v.best&&v.min&&(+v.best<+v.min||+v.best>+v.max))return alert('请检查名称及人数范围')
 let path=g.cover||''
 if(photo.size){path='covers/'+id+'.webp';try{state.images[path]=await cover(photo)}catch{return alert('无法读取图片')}}
-state.edits[id]={...g,...v,id,cover:path,source:['min','max','weight','minutes','best'].every(k=>String(g[k])===v[k])?g.source:'手动录入'}
+state.edits[id]={...g,...v,id,coverVersion:photo.size?undefined:g.coverVersion,cover:path,source:['min','max','weight','minutes','best'].every(k=>String(g[k])===v[k])?g.source:'手动录入'}
 modal.close();save()}}
 function download(name,data){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 async function pack(priv){

@@ -29,7 +29,8 @@
     "mode": "高分获胜",
     "cover": "covers/2.webp",
     "source": "BGG · 2025",
-    "bggId": 3076
+    "bggId": 3076,
+    "coverVersion": 590804
   },
   {
     "id": "g3",
@@ -125,7 +126,8 @@
     "mode": "高分获胜",
     "cover": "covers/8.webp",
     "source": "规则资料",
-    "bggId": 326054
+    "bggId": 326054,
+    "coverVersion": 718498
   },
   {
     "id": "g9",
@@ -173,7 +175,8 @@
     "mode": "高分获胜",
     "cover": "covers/11.webp",
     "source": "BGG · 2022",
-    "bggId": 4174
+    "bggId": 4174,
+    "coverVersion": 617282
   },
   {
     "id": "g12",
@@ -221,7 +224,8 @@
     "mode": "高分获胜",
     "cover": "covers/14.webp",
     "source": "BGG · 2025",
-    "bggId": 84876
+    "bggId": 84876,
+    "coverVersion": 529882
   },
   {
     "id": "g15",
@@ -273,7 +277,7 @@
   },
   {
     "id": "g18",
-    "name": "屁着先知",
+    "name": "屁者先知",
     "en": "",
     "intro": "电梯里混进了会在特定楼层放屁的神秘乘客。提前押下行动牌应对危机，再从众人的反应中找出嫌疑人，发起投票。",
     "type": "毛线",
@@ -433,19 +437,20 @@
   },
   {
     "id": "g28",
-    "name": "七大奇迹",
-    "en": "7 Wonders",
-    "intro": "带领一座古代城市经历三个时代。每次选一张牌，把剩下的传给邻国，在贸易、科技、军备和建造奇迹之间做出取舍。",
+    "name": "七大奇迹对决",
+    "en": "7 Wonders Duel",
+    "intro": "两位统治者在三个时代中争夺文明的主导权。轮流从层叠的牌阵中挑选建筑，修建奇迹，也要提防对手凭军事或科技优势提前获胜。",
     "type": "德式",
     "min": 2,
-    "max": 7,
-    "best": 4,
+    "max": 2,
+    "best": 2,
     "minutes": "30",
-    "weight": 2.31,
+    "weight": 2.23,
     "mode": "高分获胜",
     "cover": "covers/28.webp",
     "source": "BGG · 2025",
-    "bggId": 68448
+    "bggId": 173346,
+    "coverVersion": 558587
   },
   {
     "id": "g29",
@@ -541,7 +546,8 @@
     "mode": "高分获胜",
     "cover": "covers/34.webp",
     "source": "BGG · 2025",
-    "bggId": 117959
+    "bggId": 117959,
+    "coverVersion": 502987
   },
   {
     "id": "g35",
@@ -573,7 +579,8 @@
     "mode": "手动排名",
     "cover": "covers/36.webp",
     "source": "待核实",
-    "bggId": 343282
+    "bggId": 343282,
+    "coverVersion": 768834
   },
   {
     "id": "g37",
@@ -589,7 +596,8 @@
     "mode": "高分获胜",
     "cover": "covers/37.webp",
     "source": "BGG · 2025",
-    "bggId": 15512
+    "bggId": 15512,
+    "coverVersion": 449455
   },
   {
     "id": "g38",

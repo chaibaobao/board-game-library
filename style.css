@@ -46,3 +46,10 @@ dialog,#page{width:min(94%,880px);margin:32px auto}dialog{background:#151921;col
 @media(prefers-reduced-motion:reduce){#stage .cover{transition:none}}
 header{position:relative}
 @media(max-width:800px){nav{order:3}.owner{margin-left:auto}}
+
+/* Preserve the box outline only for the specific edition photos. */
+.cover:has(.catBox,.incaBox,.coldBox,.boatBox),#stage .cover:has(.catBox,.incaBox,.coldBox,.boatBox){background:transparent;box-shadow:none;overflow:visible}
+#stage .cover:has(.catBox,.incaBox,.coldBox,.boatBox):after{display:none}
+.catBox{clip-path:polygon(3.8% 17.4%,83.9% 10.2%,96.3% 13.3%,93.8% 73.4%,67% 79%,39% 84.9%,15.6% 89.8%,5.7% 82.9%)}
+.incaBox{clip-path:polygon(4.8% 21.3%,87% 18.5%,95.1% 23.6%,95.1% 78.4%,87% 81.2%,4.8% 79.8%)}
+.coldBox{clip-path:polygon(17% 6.2%,83.3% 4.5%,83% 87%,25.5% 96.2%,17.9% 91%)}

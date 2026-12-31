@@ -9,7 +9,7 @@ const button=(s,act,c='')=>'<button type="button" class="'+c+'" onclick="'+act+'
 const level=g=>g.weight?levels[g.weight<2?0:g.weight<3.5?1:2]:g.level||'待核实'
 const plays=g=>state.logs.filter(r=>r.game===g.id)
 const img=g=>state.images[g.cover]||window.embedded?.[g.cover]||g.cover
-const art=g=>img(g)?'<img draggable="false" alt="'+esc(g.name)+'" src="'+esc(img(g))+'">':'<span>'+esc(g.name)+'</span>'
+const art=g=>img(g)?'<img class="'+({768834:'catBox',449455:'incaBox',718498:'coldBox',617282:'boatBox'}[g.coverVersion]||'')+'" draggable="false" alt="'+esc(g.name)+'" src="'+esc(img(g))+'">':'<span>'+esc(g.name)+'</span>'
 const current=()=>list[pos]
 function save(){let t=db.transaction('data','readwrite');t.objectStore('data').put(state,'library');t.onabort=()=>alert('保存失败，请检查浏览器存储空间并导出备份。');render()}
 async function start(){
