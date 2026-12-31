@@ -726,5 +726,24 @@
     "bestSource": "BGG 社区投票",
     "bggId": 260605,
     "dataRevision": 7
+  },
+  {
+    "id": "g41",
+    "name": "逃离绝命岛",
+    "en": "Survive The Island",
+    "intro": "脚下的岛屿正一块块沉入海中。你要带着探险家抢船出海，或冒险游向安全的岛屿。海怪随时可能掀翻小船，记得优先救出携带宝藏最多的队员！",
+    "type": "轻松聚会",
+    "min": 2,
+    "max": 5,
+    "best": 4,
+    "minutes": "45",
+    "weight": 1.47,
+    "mode": "高分获胜",
+    "cover": "covers/41.webp",
+    "source": "BGG 条目快照",
+    "bestSource": "BGG 社区投票",
+    "bggId": 425428,
+    "coverVersion": 722564,
+    "dataRevision": 7
   }
 ]

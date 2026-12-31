@@ -23,5 +23,5 @@
 ## 数据说明
 
 - [逐款对照表](BGG.md)记录各游戏对应的 BGG 页面和这次调整。支持人数采用标称范围，最佳人数取社区 Best。哈姆农场只填支持人数，屁者先知不填最佳人数。网页数据为静态快照。葡萄酒庄园按 Essential Edition，情书按早期版，骇浪求生按 Lifeboat，风声按 The Message。
-- sources.tsv 列出原图链接和尺寸。封面仅作收藏识别，权利归各发行方和原作者。哈姆农场、行动代号和血与刃的白蔷薇采用收藏者供图，8 张采用指定 BGG 版本，其他按编号从 [BGG Data Full](https://www.kaggle.com/datasets/sylvainballerini/bgg-data-full) 与历史快照匹配。图片按原始比例适配屏幕，不代表盒子的实际厘米尺寸。部分为英文版、其他版次、盒装实拍或低分辨率图。未配图的游戏显示名称。备份压缩使用 fflate，许可见 fflate-LICENSE.txt。
+- sources.tsv 列出原图链接和尺寸。封面仅作收藏识别，权利归各发行方和原作者。哈姆农场、行动代号和血与刃的白蔷薇采用收藏者供图，9 张采用指定 BGG 版本，其他按编号从 [BGG Data Full](https://www.kaggle.com/datasets/sylvainballerini/bgg-data-full) 与历史快照匹配。图片按原始比例适配屏幕，不代表盒子的实际厘米尺寸。部分为英文版、其他版次、盒装实拍或低分辨率图。未配图的游戏显示名称。备份压缩使用 fflate，许可见 fflate-LICENSE.txt。
 

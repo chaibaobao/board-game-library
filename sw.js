@@ -1,4 +1,4 @@
-const version='chaiball-v7'
+const version='chaiball-v8'
 self.addEventListener('install',e=>e.waitUntil((async()=>{
 const cache=await caches.open(version),r=await fetch('games.json',{cache:'reload'}),games=await r.json()
 await cache.addAll(['./','index.html','style.css','app.js','manage.js','zip.js','games.json',...new Set(games.map(x=>x.cover).filter(Boolean))].map(path=>new Request(path,{cache:'reload'})))

@@ -1,4 +1,4 @@
-# 40 款桌游 BGG 核对表
+# 41 款桌游 BGG 核对表
 
 按收藏馆中的 BGG 编号核对。链接指向对应的 BGG 条目。索引时间为核对时搜索结果显示的相对时间，社区投票会变化。箭头左侧为修改前的值，右侧为更新值。指定留空的字段不参与更新。
 
@@ -44,3 +44,4 @@
 |[奶酪大盗](https://boardgamegeek.com/boardgame/294175/cheese-thief)|4–8|6–8|15 → **10–15**|1.00 → **1.24**|前一天|
 |[猎巫镇](https://boardgamegeek.com/boardgame/175549/salem-1692)|4–12|7–8|25–35|2.10 → **2.01**|当日|
 |[狂野骆驼](https://boardgamegeek.com/boardgame/260605/camel-up-second-edition)|3–8|5–6|30–45|1.51|当日|
+|[逃离绝命岛](https://boardgamegeek.com/boardgame/425428/survive-the-island)|2–5|4|45|1.47|当日|
