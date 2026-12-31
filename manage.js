@@ -14,7 +14,7 @@ let range=bestRange(v.best)
 if(!v.name.trim()||!!v.min!==!!v.max||+v.min>+v.max||v.best&&(!range||v.min&&(range[0]<+v.min||range[1]>+v.max)))return alert('请检查名称及人数范围')
 let path=g.cover||''
 if(photo.size){path='covers/'+id+'.webp';try{state.images[path]=await cover(photo)}catch{return alert('无法读取图片')}}
-state.edits[id]={...g,...v,id,coverVersion:photo.size?undefined:g.coverVersion,cover:path,source:['min','max','weight','minutes','best'].every(k=>String(g[k])===v[k])?g.source:'手动录入'}
+state.edits[id]={...g,...v,id,categoryVersion:2,coverVersion:photo.size?undefined:g.coverVersion,cover:path,source:['min','max','weight','minutes','best'].every(k=>String(g[k])===v[k])?g.source:'手动录入'}
 modal.close();save()}}
 function download(name,data){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 async function pack(priv){
@@ -29,6 +29,7 @@ let z=file.name.endsWith('.zip')?fflate.unzipSync(new Uint8Array(await file.arra
 let data=JSON.parse(z?fflate.strFromU8(z['games.json']):await file.text()),priv=z?.['private.json'],logs=priv?JSON.parse(fflate.strFromU8(priv)):state.logs,images={...state.images}
 if(!Array.isArray(data)||new Set(data.map(g=>g.id)).size!==data.length)throw Error()
 for(let g of data){
+migrateCategory(g)
 if(!/^[a-z0-9-]+$/i.test(g.id)||typeof g.name!=='string'||!g.name||!types.includes(g.type)||!modes.includes(g.mode)||g.cover&&!/^covers\/[\w-]+\.webp$/.test(g.cover)||g.best&&(!bestRange(g.best)||g.min&&(bestRange(g.best)[0]<+g.min||bestRange(g.best)[1]>+g.max))||['min','max','weight'].some(k=>g[k]&&!Number.isFinite(+g[k])))throw Error()
 if(g.cover&&z){let blob=new Blob([z[g.cover]],{type:'image/webp'});await createImageBitmap(blob);images[g.cover]=await new Promise(resolve=>{let r=new FileReader;r.onload=()=>resolve(r.result);r.readAsDataURL(blob)})}}
 if(!Array.isArray(logs)||logs.some(r=>!Array.isArray(r.players)||typeof r.date!=='string'||!Number.isFinite(+r.minutes)||r.players.some(x=>!Number.isFinite(+x.score)||!Number.isFinite(+x.rank))))throw Error()

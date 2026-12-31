@@ -3,7 +3,7 @@ const paths={search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',filter:'M3 
 const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
 all('i').forEach(e=>e.innerHTML=icon(e.dataset.i))
 let db,state,base,games,list=[],pos=0,tab=0,grid=false
-const labels=['收藏馆','对局记录','数据统计','管理'],levels=['轻度','中度','重度'],types=['德式','美式','毛线','其他'],modes=['高分获胜','低分获胜','手动排名','合作胜负'],uid=()=>crypto.randomUUID(),json=x=>JSON.stringify(x,null,2)
+const labels=['收藏馆','对局记录','数据统计','管理'],levels=['轻度','中度','重度'],types=['德式','美式','身份推理','轻松聚会'],modes=['高分获胜','低分获胜','手动排名','合作胜负'],uid=()=>crypto.randomUUID(),json=x=>JSON.stringify(x,null,2)
 const options=(a,v)=>a.map(x=>'<option '+(x==v?'selected':'')+'>'+esc(x)+'</option>').join('')
 const button=(s,act,c='')=>'<button type="button" class="'+c+'" onclick="'+act+'">'+s+'</button>'
 const level=g=>g.weight?levels[g.weight<2?0:g.weight<3.5?1:2]:g.level||'未填写'
@@ -21,6 +21,13 @@ const plays=g=>state.logs.filter(r=>r.game===g.id)
 const img=g=>state.images[g.cover]||window.embedded?.[g.cover]||g.cover
 const art=g=>img(g)?'<img class="'+({768834:'catBox',449455:'incaBox',718498:'coldBox',617282:'boatBox'}[g.coverVersion]||'')+'" draggable="false" alt="'+esc(g.name)+'" src="'+esc(img(g))+'">':'<span>'+esc(g.name)+'</span>'
 const current=()=>list[pos]
+function migrateCategory(g){
+const original=base.find(x=>x.id===g.id)
+if(g.type==='毛线'||g.type==='其他')g.type=original?.type||'轻松聚会'
+if(g.id==='g3'&&g.type==='美式'&&g.categoryVersion!==2)g.type='德式'
+if(original&&g.name===original.name+'（豪华版）')g.name=original.name
+g.categoryVersion=2
+}
 function save(){let t=db.transaction('data','readwrite');t.objectStore('data').put(state,'library');t.onabort=()=>alert('保存失败，请检查浏览器存储空间并导出备份。');render()}
 async function start(){
 base=window.initial||await (await fetch('games.json',{cache:'no-cache'})).json()
@@ -28,7 +35,7 @@ let req=indexedDB.open('chaiball-library-v1',1)
 req.onupgradeneeded=()=>req.result.createObjectStore('data')
 req.onerror=()=>alert('请允许浏览器使用本地存储')
 req.onsuccess=()=>{db=req.result;let read=db.transaction('data').objectStore('data').get('library')
-read.onsuccess=()=>{state=read.result||{edits:{},deleted:[],images:{},logs:[]};render()}}
+read.onsuccess=()=>{state=read.result||{edits:{},deleted:[],images:{},logs:[]};Object.values(state.edits).forEach(migrateCategory);render()}}
 }
 $('#filters').innerHTML=[['全部分类',...types],['全部人数',1,2,3,4,5,6,7,8,9,10,11,12,'13+'],['全部重度',...levels,'未填写'],['全部状态','已玩','未玩'],['收藏顺序','重度从低到高','重度从高到低','游玩最多']].map(a=>'<select aria-label="'+a[0]+'">'+options(a)+'</select>').join('')+'<label><input type="checkbox"> 仅最佳人数</label>'+button('重置','reset()')
 function reset(){all('#filters select').forEach(x=>x.selectedIndex=0);$('#filters input').checked=false;$('#q').value='';pos=0;render()}
