@@ -7,11 +7,11 @@ c.getContext("2d").drawImage(im,0,0,c.width,c.height);im.close()
 return c.toDataURL('image/webp',.91)}
 function edit(g={}){
 let num='type=number min=1'
-show('<h2>'+(g.id?'编辑资料':'新增桌游')+'</h2><form><div class="fields">'+field('name','中文名',g.name,'required')+field('en','外文名',g.en)+pick('type','分类',types,g.type)+pick('mode','默认计分',modes,g.mode)+field('min','最少人数',g.min,num)+field('max','最多人数',g.max,num)+field('best','最佳人数',g.best,'placeholder="如 3 或 6-8"')+field('minutes','预计分钟数或区间',g.minutes)+field('weight','BGG 重度',g.weight,num+' max=5 step=0.01')+pick('level','没有分数时使用',['未填写',...levels],g.level)+'<label class="wide">简介<textarea rows=4 name="intro">'+esc(g.intro)+'</textarea></label><label class="wide">选择或替换封面<input type=file accept="image/*" name=photo></label></div><div class="actions"><button class="gold">保存资料</button></div></form>')
+show('<h2>'+(g.id?'编辑资料':'新增桌游')+'</h2><form><div class="fields">'+field('name','中文名',g.name,'required')+field('en','外文名',g.en)+pick('type','分类',types,g.type)+pick('mode','默认计分',modes,g.mode)+field('min','最少人数',g.min,num)+field('max','最多人数',g.max,num)+field('best','最佳人数',g.best,'placeholder="如 3、6-8 或 4,6"')+field('minutes','预计分钟数或区间',g.minutes)+field('weight','BGG 重度',g.weight,num+' max=5 step=0.01')+pick('level','没有分数时使用',['未填写',...levels],g.level)+'<label class="wide">简介<textarea rows=4 name="intro">'+esc(g.intro)+'</textarea></label><label class="wide">选择或替换封面<input type=file accept="image/*" name=photo></label></div><div class="actions"><button class="gold">保存资料</button></div></form>')
 $('form').onsubmit=async e=>{e.preventDefault();let {photo,...v}=Object.fromEntries(new FormData(e.target)),id=g.id||uid()
 v.best=v.best.trim()
 let range=bestRange(v.best)
-if(!v.name.trim()||!!v.min!==!!v.max||+v.min>+v.max||v.best&&(!range||v.min&&(range[0]<+v.min||range[1]>+v.max)))return alert('请检查名称及人数范围')
+if(!v.name.trim()||!!v.min!==!!v.max||+v.min>+v.max||v.best&&(!range||v.min&&(range.min<+v.min||range.max>+v.max)))return alert('请检查名称及人数范围')
 let path=g.cover||''
 if(photo.size){path='covers/'+id+'.webp';try{state.images[path]=await cover(photo)}catch{return alert('无法读取图片')}}
 state.edits[id]={...g,...v,id,categoryVersion:2,coverVersion:photo.size?undefined:g.coverVersion,cover:path,source:['min','max','weight','minutes','best'].every(k=>String(g[k])===v[k])?g.source:'手动录入'}
@@ -30,7 +30,7 @@ let data=JSON.parse(z?fflate.strFromU8(z['games.json']):await file.text()),priv=
 if(!Array.isArray(data)||new Set(data.map(g=>g.id)).size!==data.length)throw Error()
 for(let g of data){
 migrateCategory(g)
-if(!/^[a-z0-9-]+$/i.test(g.id)||typeof g.name!=='string'||!g.name||!types.includes(g.type)||!modes.includes(g.mode)||g.cover&&!/^covers\/[\w-]+\.webp$/.test(g.cover)||g.best&&(!bestRange(g.best)||g.min&&(bestRange(g.best)[0]<+g.min||bestRange(g.best)[1]>+g.max))||['min','max','weight'].some(k=>g[k]&&!Number.isFinite(+g[k])))throw Error()
+if(!/^[a-z0-9-]+$/i.test(g.id)||typeof g.name!=='string'||!g.name||!types.includes(g.type)||!modes.includes(g.mode)||g.cover&&!/^covers\/[\w-]+\.webp$/.test(g.cover)||g.best&&(!bestRange(g.best)||g.min&&(bestRange(g.best).min<+g.min||bestRange(g.best).max>+g.max))||['min','max','weight'].some(k=>g[k]&&!Number.isFinite(+g[k])))throw Error()
 if(g.cover&&z){let blob=new Blob([z[g.cover]],{type:'image/webp'});await createImageBitmap(blob);images[g.cover]=await new Promise(resolve=>{let r=new FileReader;r.onload=()=>resolve(r.result);r.readAsDataURL(blob)})}}
 if(!Array.isArray(logs)||logs.some(r=>!Array.isArray(r.players)||typeof r.date!=='string'||!Number.isFinite(+r.minutes)||r.players.some(x=>!Number.isFinite(+x.score)||!Number.isFinite(+x.rank))))throw Error()
 if(!confirm('替换本地收藏，共 '+data.length+' 款。'+(priv?'将同时替换全部战绩。':'现有战绩保留。')))return

@@ -9,11 +9,13 @@
     "max": 4,
     "best": 3,
     "minutes": "30",
-    "weight": 1.78,
+    "weight": 1.77,
     "mode": "高分获胜",
     "cover": "covers/1.webp",
-    "source": "BGG · 2025",
-    "bggId": 148228
+    "source": "BGG 条目快照",
+    "bggId": 148228,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g2",
@@ -28,10 +30,11 @@
     "weight": 3.04,
     "mode": "高分获胜",
     "cover": "covers/2.webp",
-    "source": "BGG 豪华版 · 重度为历史快照",
+    "source": "BGG 条目快照",
     "bggId": 318985,
     "coverVersion": 590804,
-    "bestSource": "BGG 豪华版"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g3",
@@ -41,13 +44,15 @@
     "type": "德式",
     "min": 1,
     "max": 4,
-    "best": 3,
+    "best": "3-4",
     "minutes": "60–120",
-    "weight": 3.07,
+    "weight": 3.08,
     "mode": "高分获胜",
     "cover": "covers/3.webp",
-    "source": "BGG · 2025",
-    "bggId": 316554
+    "source": "BGG 条目快照",
+    "bggId": 316554,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g4",
@@ -59,12 +64,13 @@
     "max": 4,
     "best": 3,
     "minutes": "75–150",
-    "weight": 4,
+    "weight": 3.99,
     "mode": "高分获胜",
     "cover": "covers/4.webp",
-    "source": "BGG · 2025",
+    "source": "BGG 条目快照",
     "bggId": 380607,
-    "bestSource": "收藏者核对"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g5",
@@ -76,12 +82,13 @@
     "max": 4,
     "best": 4,
     "minutes": "90–180",
-    "weight": 4.23,
+    "weight": 4.27,
     "mode": "高分获胜",
     "cover": "covers/5.webp",
-    "source": "BGG · 2025",
+    "source": "BGG 条目快照",
     "bggId": 321608,
-    "bestSource": "收藏者核对"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g6",
@@ -91,13 +98,15 @@
     "type": "德式",
     "min": 2,
     "max": 4,
-    "best": 3,
+    "best": "3-4",
     "minutes": "60–120",
-    "weight": 3.87,
+    "weight": 3.86,
     "mode": "高分获胜",
     "cover": "covers/6.webp",
-    "source": "BGG · 2025",
-    "bggId": 224517
+    "source": "BGG 条目快照",
+    "bggId": 224517,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g7",
@@ -109,12 +118,13 @@
     "max": 4,
     "best": "2-3",
     "minutes": "30–45",
-    "weight": 2,
+    "weight": 2.01,
     "mode": "高分获胜",
     "cover": "covers/7.webp",
-    "source": "BGG · 2025",
+    "source": "BGG 条目快照",
     "bggId": 414317,
-    "bestSource": "收藏者核对"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g8",
@@ -125,14 +135,15 @@
     "min": 3,
     "max": 6,
     "best": 5,
-    "minutes": "10–20",
+    "minutes": "10",
     "weight": 1.64,
     "mode": "高分获胜",
     "cover": "covers/8.webp",
-    "source": "规则资料及收藏者核对",
+    "source": "BGG 条目快照",
     "bggId": 326054,
     "coverVersion": 718498,
-    "bestSource": "收藏者核对"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g9",
@@ -142,13 +153,15 @@
     "type": "身份推理",
     "min": 5,
     "max": 10,
-    "best": 7,
+    "best": "7-8",
     "minutes": "30",
     "weight": 1.74,
     "mode": "手动排名",
     "cover": "covers/9.webp",
-    "source": "BGG · 2025",
-    "bggId": 128882
+    "source": "BGG 条目快照",
+    "bggId": 128882,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g10",
@@ -160,11 +173,13 @@
     "max": 6,
     "best": 6,
     "minutes": "60",
-    "weight": 1.96,
+    "weight": 1.97,
     "mode": "高分获胜",
     "cover": "covers/10.webp",
-    "source": "BGG · 2025",
-    "bggId": 115
+    "source": "BGG 条目快照",
+    "bggId": 115,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g11",
@@ -176,12 +191,14 @@
     "max": 6,
     "best": 6,
     "minutes": "60",
-    "weight": 1.73,
+    "weight": 1.75,
     "mode": "高分获胜",
     "cover": "covers/11.webp",
-    "source": "BGG · 2022",
+    "source": "BGG 条目快照",
     "bggId": 4174,
-    "coverVersion": 617282
+    "coverVersion": 617282,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g12",
@@ -191,13 +208,15 @@
     "type": "德式",
     "min": 1,
     "max": 6,
-    "best": 4,
+    "best": "3-4",
     "minutes": "45–90",
-    "weight": 2.89,
+    "weight": 2.9,
     "mode": "高分获胜",
     "cover": "covers/12.webp",
-    "source": "BGG · 2025",
-    "bggId": 183394
+    "source": "BGG 条目快照",
+    "bggId": 183394,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g13",
@@ -209,11 +228,13 @@
     "max": 4,
     "best": 2,
     "minutes": "90–150",
-    "weight": 3.79,
+    "weight": 3.8,
     "mode": "高分获胜",
     "cover": "covers/13.webp",
-    "source": "BGG · 2025",
-    "bggId": 342942
+    "source": "BGG 条目快照",
+    "bggId": 342942,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g14",
@@ -228,10 +249,11 @@
     "weight": 2.91,
     "mode": "高分获胜",
     "cover": "covers/14.webp",
-    "source": "BGG 豪华版 · 重度为历史快照",
+    "source": "BGG 条目快照",
     "bggId": 271320,
     "coverVersion": 529882,
-    "bestSource": "BGG 豪华版"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g15",
@@ -246,8 +268,10 @@
     "weight": "",
     "mode": "高分获胜",
     "cover": "covers/15.webp",
-    "source": "收藏者提供",
-    "bggId": 397449
+    "source": "BGG 条目快照",
+    "bggId": 397449,
+    "bestSource": "",
+    "dataRevision": 7
   },
   {
     "id": "g16",
@@ -257,13 +281,15 @@
     "type": "轻松聚会",
     "min": 2,
     "max": 8,
-    "best": 5,
+    "best": "4-6",
     "minutes": "30",
-    "weight": 1.72,
+    "weight": 1.73,
     "mode": "高分获胜",
     "cover": "covers/16.webp",
-    "source": "BGG · 2025",
-    "bggId": 150145
+    "source": "BGG 条目快照",
+    "bggId": 150145,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g17",
@@ -273,13 +299,15 @@
     "type": "轻松聚会",
     "min": 3,
     "max": 8,
-    "best": 6,
+    "best": "4,6",
     "minutes": "15–45",
-    "weight": 1.83,
+    "weight": 1.82,
     "mode": "高分获胜",
     "cover": "covers/17.webp",
-    "source": "BGG · 2025",
-    "bggId": 225694
+    "source": "BGG 条目快照",
+    "bggId": 225694,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g18",
@@ -294,8 +322,10 @@
     "weight": 2,
     "mode": "手动排名",
     "cover": "covers/18.webp",
-    "source": "收藏者核对",
-    "bggId": 426536
+    "source": "BGG 条目快照",
+    "bggId": 426536,
+    "bestSource": "",
+    "dataRevision": 7
   },
   {
     "id": "g19",
@@ -306,13 +336,14 @@
     "min": 4,
     "max": 11,
     "best": "6-8",
-    "minutes": "30",
-    "weight": 1.5,
+    "minutes": "15–30",
+    "weight": 1.84,
     "mode": "手动排名",
     "cover": "covers/19.webp",
-    "source": "BGG · 2022",
+    "source": "BGG 条目快照",
     "bggId": 306321,
-    "bestSource": "收藏者核对"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g20",
@@ -322,13 +353,15 @@
     "type": "轻松聚会",
     "min": 3,
     "max": 7,
-    "best": 6,
+    "best": "6-7",
     "minutes": "20–60",
     "weight": 1.03,
     "mode": "合作胜负",
     "cover": "covers/20.webp",
-    "source": "BGG · 2025",
-    "bggId": 254640
+    "source": "BGG 条目快照",
+    "bggId": 254640,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g21",
@@ -338,13 +371,15 @@
     "type": "身份推理",
     "min": 4,
     "max": 10,
-    "best": 6,
+    "best": "6-7",
     "minutes": "10",
-    "weight": 1.16,
+    "weight": 1.15,
     "mode": "手动排名",
     "cover": "covers/21.webp",
-    "source": "BGG · 2025",
-    "bggId": 219215
+    "source": "BGG 条目快照",
+    "bggId": 219215,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g22",
@@ -359,8 +394,10 @@
     "weight": 1.18,
     "mode": "高分获胜",
     "cover": "covers/22.webp",
-    "source": "BGG · 2025",
-    "bggId": 129622
+    "source": "BGG 条目快照",
+    "bggId": 129622,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g23",
@@ -372,12 +409,13 @@
     "max": 5,
     "best": 2,
     "minutes": "10–25",
-    "weight": 1.73,
+    "weight": 1.74,
     "mode": "高分获胜",
     "cover": "covers/23.webp",
-    "source": "BGG · 2025",
+    "source": "BGG 条目快照",
     "bggId": 416851,
-    "bestSource": "收藏者核对"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g24",
@@ -387,13 +425,15 @@
     "type": "轻松聚会",
     "min": 2,
     "max": 10,
-    "best": 5,
+    "best": "5-6",
     "minutes": "45",
     "weight": 1.19,
     "mode": "低分获胜",
     "cover": "covers/24.webp",
-    "source": "BGG · 2025",
-    "bggId": 432
+    "source": "BGG 条目快照",
+    "bggId": 432,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g25",
@@ -404,13 +444,14 @@
     "min": 3,
     "max": 9,
     "best": "6-7",
-    "minutes": "30",
+    "minutes": "9–19",
     "weight": 1.33,
     "mode": "高分获胜",
     "cover": "covers/25.webp",
-    "source": "规则资料及收藏者核对",
+    "source": "BGG 条目快照",
     "bggId": 383053,
-    "bestSource": "收藏者核对"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g26",
@@ -422,12 +463,13 @@
     "max": 11,
     "best": "8-11",
     "minutes": "45–90",
-    "weight": 2.15,
+    "weight": 2.16,
     "mode": "手动排名",
     "cover": "covers/26.webp",
-    "source": "BGG · 2025",
+    "source": "BGG 条目快照",
     "bggId": 271601,
-    "bestSource": "收藏者核对"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g27",
@@ -439,12 +481,13 @@
     "max": 5,
     "best": 4,
     "minutes": "30",
-    "weight": 1.95,
+    "weight": 2.01,
     "mode": "合作胜负",
     "cover": "covers/27.webp",
-    "source": "BGG · 2025",
+    "source": "BGG 条目快照",
     "bggId": 413246,
-    "bestSource": "收藏者核对"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g28",
@@ -459,9 +502,11 @@
     "weight": 2.23,
     "mode": "高分获胜",
     "cover": "covers/28.webp",
-    "source": "BGG · 2025",
+    "source": "BGG 条目快照",
     "bggId": 173346,
-    "coverVersion": 558587
+    "coverVersion": 558587,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g29",
@@ -473,12 +518,13 @@
     "max": 4,
     "best": "2-3",
     "minutes": "25–30",
-    "weight": 1.3,
+    "weight": 1.28,
     "mode": "高分获胜",
     "cover": "covers/29.webp",
-    "source": "BGG · 2025",
+    "source": "BGG 条目快照",
     "bggId": 372559,
-    "bestSource": "收藏者核对"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g30",
@@ -493,9 +539,10 @@
     "weight": 1.65,
     "mode": "高分获胜",
     "cover": "covers/30.webp",
-    "source": "BGG · 2022",
+    "source": "BGG 条目快照",
     "bggId": 163930,
-    "bestSource": "收藏者核对"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g31",
@@ -510,8 +557,10 @@
     "weight": 1.6,
     "mode": "高分获胜",
     "cover": "covers/31.webp",
-    "source": "BGG · 2025",
-    "bggId": 163412
+    "source": "BGG 条目快照",
+    "bggId": 163412,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g32",
@@ -522,13 +571,14 @@
     "min": 3,
     "max": 9,
     "best": "7-8",
-    "minutes": "60",
-    "weight": 2.46,
+    "minutes": "30–60",
+    "weight": 2.39,
     "mode": "手动排名",
     "cover": "covers/32.webp",
-    "source": "BGG · 2022",
+    "source": "BGG 条目快照",
     "bggId": 67919,
-    "bestSource": "收藏者核对"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g33",
@@ -539,13 +589,14 @@
     "min": 5,
     "max": 10,
     "best": 7,
-    "minutes": "20",
+    "minutes": "15–25",
     "weight": 1.83,
     "mode": "手动排名",
     "cover": "covers/33.webp",
-    "source": "规则资料及收藏者核对",
+    "source": "BGG 条目快照",
     "bggId": 400566,
-    "bestSource": "收藏者核对"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g34",
@@ -560,10 +611,11 @@
     "weight": 1.45,
     "mode": "高分获胜",
     "cover": "covers/34.webp",
-    "source": "BGG 豪华版 · 重度为历史快照",
+    "source": "BGG 条目快照",
     "bggId": 271319,
     "coverVersion": 502987,
-    "bestSource": "BGG 豪华版"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g35",
@@ -573,13 +625,15 @@
     "type": "轻松聚会",
     "min": 2,
     "max": 8,
-    "best": 6,
+    "best": "6,8",
     "minutes": "15",
-    "weight": 1.26,
+    "weight": 1.25,
     "mode": "高分获胜",
     "cover": "covers/35.webp",
-    "source": "BGG · 2025",
-    "bggId": 178900
+    "source": "BGG 条目快照",
+    "bggId": 178900,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g36",
@@ -594,10 +648,11 @@
     "weight": 1.27,
     "mode": "手动排名",
     "cover": "covers/36.webp",
-    "source": "收藏者核对",
+    "source": "BGG 条目快照",
     "bggId": 343282,
     "coverVersion": 768834,
-    "bestSource": "收藏者核对"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g37",
@@ -607,14 +662,16 @@
     "type": "轻松聚会",
     "min": 3,
     "max": 8,
-    "best": 6,
+    "best": "6-8",
     "minutes": "20–40",
-    "weight": 1.12,
+    "weight": 1.11,
     "mode": "高分获胜",
     "cover": "covers/37.webp",
-    "source": "BGG · 2025",
+    "source": "BGG 条目快照",
     "bggId": 15512,
-    "coverVersion": 449455
+    "coverVersion": 449455,
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g38",
@@ -625,13 +682,14 @@
     "min": 4,
     "max": 8,
     "best": "6-8",
-    "minutes": "15",
-    "weight": 1,
+    "minutes": "10–15",
+    "weight": 1.24,
     "mode": "手动排名",
     "cover": "covers/38.webp",
-    "source": "BGG · 2022",
+    "source": "BGG 条目快照",
     "bggId": 294175,
-    "bestSource": "收藏者核对"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g39",
@@ -643,12 +701,13 @@
     "max": 12,
     "best": "7-8",
     "minutes": "25–35",
-    "weight": 2.1,
+    "weight": 2.01,
     "mode": "手动排名",
     "cover": "covers/39.webp",
-    "source": "BGG · 2025",
+    "source": "BGG 条目快照",
     "bggId": 175549,
-    "bestSource": "收藏者核对"
+    "bestSource": "BGG 社区投票",
+    "dataRevision": 7
   },
   {
     "id": "g40",
@@ -663,8 +722,9 @@
     "weight": 1.51,
     "mode": "高分获胜",
     "cover": "covers/40.webp",
-    "source": "BGG · 第二版",
-    "bestSource": "BGG · 第二版",
-    "bggId": 260605
+    "source": "BGG 条目快照",
+    "bestSource": "BGG 社区投票",
+    "bggId": 260605,
+    "dataRevision": 7
   }
 ]

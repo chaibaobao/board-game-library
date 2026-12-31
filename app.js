@@ -8,25 +8,46 @@ const options=(a,v)=>a.map(x=>'<option '+(x==v?'selected':'')+'>'+esc(x)+'</opti
 const button=(s,act,c='')=>'<button type="button" class="'+c+'" onclick="'+act+'">'+s+'</button>'
 const level=g=>g.weight?levels[g.weight<2?0:g.weight<3.5?1:2]:g.level||'未填写'
 function bestRange(value){
-let parts=String(value??'').trim().match(/^([1-9][0-9]?)(?: *[-–—~至] *([1-9][0-9]?))?$/)
-if(!parts)return null
-let low=+parts[1],high=+(parts[2]||parts[1])
-return low<=high?[low,high]:null
+const counts=new Set()
+for(const token of String(value??'').split(/[,，、]/)){
+const match=token.trim().match(/^([1-9][0-9]?)(?: *[-–—~至] *([1-9][0-9]?))?$/)
+if(!match)return null
+const first=Number(match[1]),last=Number(match[2]||first)
+if(first>last)return null
+for(let n=first;n<=last;n++)counts.add(n)
+}
+const sorted=[...counts].sort((a,b)=>a-b),labels=[]
+for(let i=0;i<sorted.length;i++){
+let first=sorted[i]
+while(sorted[i+1]===sorted[i]+1)i++
+labels.push(first===sorted[i]?first:first+'–'+sorted[i])
+}
+return {min:sorted[0],max:sorted.at(-1),label:labels.join('、'),counts}
 }
 function fitsBest(g,n){
-let pair=bestRange(g.best)
-return !!pair&&(n===13?pair[1]>=13:n>=pair[0]&&n<=pair[1])
+let best=bestRange(g.best)
+return !!best&&(n===13?best.max>=13:best.counts.has(n))
 }
 const plays=g=>state.logs.filter(r=>r.game===g.id)
 const img=g=>state.images[g.cover]||window.embedded?.[g.cover]||g.cover
 const art=g=>img(g)?'<img class="'+({768834:'catBox',449455:'incaBox',718498:'coldBox',617282:'boatBox'}[g.coverVersion]||'')+'" draggable="false" alt="'+esc(g.name)+'" src="'+esc(img(g))+'">':'<span>'+esc(g.name)+'</span>'
 const current=()=>list[pos]
+const legacyDefaults={"g1":{"weight":1.78},"g3":{"best":3,"weight":3.07},"g4":{"weight":4},"g5":{"weight":4.23},"g6":{"best":3,"weight":3.87},"g7":{"weight":2},"g8":{"minutes":"10–20"},"g9":{"best":7},"g10":{"weight":1.96},"g11":{"weight":1.73},"g12":{"best":4,"weight":2.89},"g13":{"weight":3.79},"g16":{"best":5,"weight":1.72},"g17":{"best":6,"weight":1.83},"g19":{"minutes":"30","weight":1.5},"g20":{"best":6},"g21":{"best":6,"weight":1.16},"g23":{"weight":1.73},"g24":{"best":5},"g25":{"minutes":"30"},"g26":{"weight":2.15},"g27":{"weight":1.95},"g29":{"weight":1.3},"g32":{"minutes":"60","weight":2.46},"g33":{"minutes":"20"},"g35":{"best":6,"weight":1.26},"g37":{"best":6,"weight":1.12},"g38":{"minutes":"15","weight":1},"g39":{"weight":2.1}}
 function migrateCategory(g){
 const original=base.find(x=>x.id===g.id)
 if(g.type==='毛线'||g.type==='其他')g.type=original?.type||'轻松聚会'
 if(g.id==='g3'&&g.type==='美式'&&g.categoryVersion!==2)g.type='德式'
 if(original&&g.name===original.name+'（豪华版）')g.name=original.name
 g.categoryVersion=2
+if(!g.dataRevision&&original?.bggId===g.bggId&&original&&g.source!=='手动录入'){
+for(const [key,val] of Object.entries(legacyDefaults[g.id]||{})){
+if(String(g[key])===String(val))g[key]=original[key]
+}
+if(['min','max','best','weight','minutes'].every(k=>String(g[k])===String(original[k]))){
+g.source=original.source;g.bestSource=original.bestSource
+}
+g.dataRevision=7
+}
 }
 function save(){let t=db.transaction('data','readwrite');t.objectStore('data').put(state,'library');t.onabort=()=>alert('保存失败，请检查浏览器存储空间并导出备份。');render()}
 async function start(){
@@ -98,7 +119,7 @@ let pair=bestRange(g.best),difficulty=levels.indexOf(level(g))
 let meta=['<span class="tag">'+esc(g.type)+'</span>']
 function add(k,s){meta.push('<span><i>'+icon(k)+'</i>'+esc(s)+'</span>')}
 if(g.min)add('people',g.min+(g.min==g.max?'':'–'+g.max)+' 人')
-if(pair)add('star','最佳 '+(pair[0]===pair[1]?pair[0]:pair.join('–'))+' 人')
+if(pair)add('star','最佳 '+pair.label+' 人')
 if(g.minutes)add('time',g.minutes+' 分钟')
 if(difficulty>=0)meta.push('<span style="color:'+['#91d5ae','#efbd68','#f28f81'][difficulty]+'">● '+levels[difficulty]+' '+(g.weight?Number(g.weight).toFixed(2):'')+'</span>')
 return '<h1>'+esc(g.name)+'</h1><div class="english">'+esc(g.en)+'</div><div class="meta">'+meta.join('')+'</div><p>'+esc(g.intro)+'</p>'}
