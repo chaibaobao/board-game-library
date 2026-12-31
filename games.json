@@ -37,8 +37,9 @@
     "coverVersion": 590804,
     "bestSource": "BGG 社区投票",
     "dataRevision": 7,
-    "bggRank": null,
-    "rankDate": ""
+    "bggRank": 58,
+    "rankDate": "",
+    "rankSource": "收藏者提供"
   },
   {
     "id": "g3",
@@ -280,8 +281,9 @@
     "coverVersion": 529882,
     "bestSource": "BGG 社区投票",
     "dataRevision": 7,
-    "bggRank": null,
-    "rankDate": ""
+    "bggRank": 16,
+    "rankDate": "",
+    "rankSource": "收藏者提供"
   },
   {
     "id": "g15",

@@ -38,7 +38,7 @@ const original=base.find(x=>x.id===g.id)
 if(g.type==='毛线'||g.type==='其他')g.type=original?.type||'轻松聚会'
 if(g.id==='g3'&&g.type==='美式'&&g.categoryVersion!==2)g.type='德式'
 if(original&&g.name===original.name+'（豪华版）')g.name=original.name
-if(original&&g.bggId===original.bggId&&!('bggRank' in g)){g.bggRank=original.bggRank;g.rankDate=original.rankDate}
+if(original&&g.bggId===original.bggId&&(!('bggRank' in g)||(original.rankSource&&!g.rankSource&&g.bggRank==null))){g.bggRank=original.bggRank;g.rankDate=original.rankDate;g.rankSource=original.rankSource}
 g.categoryVersion=2
 if(!g.dataRevision&&original?.bggId===g.bggId&&original&&g.source!=='手动录入'){
 for(const [key,val] of Object.entries(legacyDefaults[g.id]||{})){
@@ -123,12 +123,12 @@ if(g.min)add('people',g.min+(g.min==g.max?'':'–'+g.max)+' 人')
 if(pair)add('star','最佳 '+pair.label+' 人')
 if(g.minutes)add('time',g.minutes+' 分钟')
 if(difficulty>=0)meta.push('<span style="color:'+['#91d5ae','#efbd68','#f28f81'][difficulty]+'">● '+levels[difficulty]+' '+(g.weight?Number(g.weight).toFixed(2):'')+'</span>')
-if(g.bggRank)meta.push('<span class="rankBadge" title="'+esc(g.rankDate||'手动录入')+'">BGG #'+Number(g.bggRank).toLocaleString('en-US')+'</span>')
+if(g.bggRank)meta.push('<span class="rankBadge" title="'+esc(g.rankDate||g.rankSource||'手动录入')+'">BGG #'+Number(g.bggRank).toLocaleString('en-US')+'</span>')
 return '<h1>'+esc(g.name)+'</h1><div class="english">'+esc(g.en)+'</div><div class="meta">'+meta.join('')+'</div><p>'+esc(g.intro)+'</p>'}
 function show(s){modal.innerHTML=button('×','modal.close()','close')+s;modal.showModal();modal.scrollTop=0}
 function find(id){return games.find(g=>g.id===id)}
 function ref(g){return 'find(&quot;'+g.id+'&quot;)'}
-function detail(g){show('<div style="text-align:center"><div class="cover" style="width:fit-content;max-width:100%;margin:auto">'+art(g)+'</div>'+profile(g)+'<small>资料来源 · '+esc(g.source)+(g.best?'　最佳人数 · '+(g.source==='手动录入'?'手动录入':esc(g.bestSource||'BGG 2022')):'')+(g.bggRank&&g.rankDate?'　综合排名 · '+esc(g.rankDate):'')+'</small><div class="actions">'+button('编辑资料','edit('+ref(g)+')')+button('＋ 记录对局','record('+ref(g)+')','gold')+'</div></div>'+stats(plays(g))+'<h3>历史对局</h3>'+historyView(plays(g)))}
+function detail(g){show('<div style="text-align:center"><div class="cover" style="width:fit-content;max-width:100%;margin:auto">'+art(g)+'</div>'+profile(g)+'<small>资料来源 · '+esc(g.source)+(g.best?'　最佳人数 · '+(g.source==='手动录入'?'手动录入':esc(g.bestSource||'BGG 2022')):'')+(g.bggRank?'　综合排名 · '+esc(g.rankDate||g.rankSource||'手动录入'):'')+'</small><div class="actions">'+button('编辑资料','edit('+ref(g)+')')+button('＋ 记录对局','record('+ref(g)+')','gold')+'</div></div>'+stats(plays(g))+'<h3>历史对局</h3>'+historyView(plays(g)))}
 function historyView(rs){return [...rs].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>'<div class="panel"><div class="row"><strong class="grow">'+esc(find(r.game)?.name||r.title)+'</strong>'+esc(r.date)+(hasTime(r)?' · '+Number(r.minutes)+' 分钟':'')+' '+esc(r.result)+'</div>'+[...r.players].sort((a,b)=>a.rank-b.rank).map(x=>'<div class="row"><span class="tag">'+(x.rank?'第 '+x.rank+' 名':'合作')+'</span><span class="grow">'+esc(x.name)+'</span>'+(x.score!==''?x.score+' 分':'')+'</div>').join('')+'<div class="row">'+button('编辑','editLog('+state.logs.indexOf(r)+')')+button('删除','removeLog('+state.logs.indexOf(r)+')','red')+'</div></div>').join('')||'<p>还没有对局。请在收藏馆选择游戏，记录第一局。</p>'}
 function editLog(i){let r=state.logs[i];record(find(r.game)||{name:r.title,id:r.game},r)}
 function removeLog(i){if(confirm('删除这场对局？')){state.logs.splice(i,1);modal.close();save()}}
