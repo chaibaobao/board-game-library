@@ -38,6 +38,7 @@ const original=base.find(x=>x.id===g.id)
 if(g.type==='毛线'||g.type==='其他')g.type=original?.type||'轻松聚会'
 if(g.id==='g3'&&g.type==='美式'&&g.categoryVersion!==2)g.type='德式'
 if(original&&g.name===original.name+'（豪华版）')g.name=original.name
+if(original&&g.bggId===original.bggId&&!('bggRank' in g)){g.bggRank=original.bggRank;g.rankDate=original.rankDate}
 g.categoryVersion=2
 if(!g.dataRevision&&original?.bggId===g.bggId&&original&&g.source!=='手动录入'){
 for(const [key,val] of Object.entries(legacyDefaults[g.id]||{})){
@@ -122,32 +123,69 @@ if(g.min)add('people',g.min+(g.min==g.max?'':'–'+g.max)+' 人')
 if(pair)add('star','最佳 '+pair.label+' 人')
 if(g.minutes)add('time',g.minutes+' 分钟')
 if(difficulty>=0)meta.push('<span style="color:'+['#91d5ae','#efbd68','#f28f81'][difficulty]+'">● '+levels[difficulty]+' '+(g.weight?Number(g.weight).toFixed(2):'')+'</span>')
+if(g.bggRank)meta.push('<span class="rankBadge" title="'+esc(g.rankDate||'手动录入')+'">BGG #'+Number(g.bggRank).toLocaleString('en-US')+'</span>')
 return '<h1>'+esc(g.name)+'</h1><div class="english">'+esc(g.en)+'</div><div class="meta">'+meta.join('')+'</div><p>'+esc(g.intro)+'</p>'}
 function show(s){modal.innerHTML=button('×','modal.close()','close')+s;modal.showModal();modal.scrollTop=0}
 function find(id){return games.find(g=>g.id===id)}
 function ref(g){return 'find(&quot;'+g.id+'&quot;)'}
-function detail(g){show('<div style="text-align:center"><div class="cover" style="width:fit-content;max-width:100%;margin:auto">'+art(g)+'</div>'+profile(g)+'<small>资料来源 · '+esc(g.source)+(g.best?'　最佳人数 · '+(g.source==='手动录入'?'手动录入':esc(g.bestSource||'BGG 2022')):'')+'</small><div class="actions">'+button('编辑资料','edit('+ref(g)+')')+button('＋ 记录对局','record('+ref(g)+')','gold')+'</div></div>'+stats(plays(g))+'<h3>历史对局</h3>'+historyView(plays(g)))}
-function historyView(rs){return [...rs].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>'<div class="panel"><div class="row"><strong class="grow">'+esc(find(r.game)?.name||r.title)+'</strong>'+esc(r.date)+' · '+r.minutes+' 分钟 '+esc(r.result)+'</div>'+[...r.players].sort((a,b)=>a.rank-b.rank).map(x=>'<div class="row"><span class="tag">'+(x.rank?'第 '+x.rank+' 名':'合作')+'</span><span class="grow">'+esc(x.name)+'</span>'+(x.score!==''?x.score+' 分':'')+'</div>').join('')+'<div class="row">'+button('编辑','editLog('+state.logs.indexOf(r)+')')+button('删除','removeLog('+state.logs.indexOf(r)+')','red')+'</div></div>').join('')||'<p>还没有对局。请在收藏馆选择游戏，记录第一局。</p>'}
+function detail(g){show('<div style="text-align:center"><div class="cover" style="width:fit-content;max-width:100%;margin:auto">'+art(g)+'</div>'+profile(g)+'<small>资料来源 · '+esc(g.source)+(g.best?'　最佳人数 · '+(g.source==='手动录入'?'手动录入':esc(g.bestSource||'BGG 2022')):'')+(g.bggRank&&g.rankDate?'　综合排名 · '+esc(g.rankDate):'')+'</small><div class="actions">'+button('编辑资料','edit('+ref(g)+')')+button('＋ 记录对局','record('+ref(g)+')','gold')+'</div></div>'+stats(plays(g))+'<h3>历史对局</h3>'+historyView(plays(g)))}
+function historyView(rs){return [...rs].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>'<div class="panel"><div class="row"><strong class="grow">'+esc(find(r.game)?.name||r.title)+'</strong>'+esc(r.date)+(hasTime(r)?' · '+Number(r.minutes)+' 分钟':'')+' '+esc(r.result)+'</div>'+[...r.players].sort((a,b)=>a.rank-b.rank).map(x=>'<div class="row"><span class="tag">'+(x.rank?'第 '+x.rank+' 名':'合作')+'</span><span class="grow">'+esc(x.name)+'</span>'+(x.score!==''?x.score+' 分':'')+'</div>').join('')+'<div class="row">'+button('编辑','editLog('+state.logs.indexOf(r)+')')+button('删除','removeLog('+state.logs.indexOf(r)+')','red')+'</div></div>').join('')||'<p>还没有对局。请在收藏馆选择游戏，记录第一局。</p>'}
 function editLog(i){let r=state.logs[i];record(find(r.game)||{name:r.title,id:r.game},r)}
 function removeLog(i){if(confirm('删除这场对局？')){state.logs.splice(i,1);modal.close();save()}}
 function field(k,title,v='',attr=''){return '<label>'+title+'<input name="'+k+'" value="'+esc(v)+'" '+attr+'></label>'}
 function pick(k,title,a,v){return '<label>'+title+'<select name="'+k+'">'+options(a,v)+'</select></label>'}
 function record(g,r={}){
 let now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset())
-show('<h2>'+esc(g.name)+' · 记录对局</h2><form><div class="fields">'+field('date','日期',r.date||now.toISOString().slice(0,10),'type=date required')+field('minutes','实际时长（分钟）',r.minutes,'type=number min=1 required')+pick('mode','计分方式',modes,r.mode||g.mode)+pick('result','团队结果',['胜利','失败'],r.result)+'</div><p>玩家姓名　 /　 分数　 /　 名次</p><div id="players"></div><datalist id="names">'+options(playerNames())+'</datalist>'+button('＋ 添加玩家','addPlayer()')+'<div class="actions"><button class="gold">保存对局</button></div></form>')
+show('<h2>'+esc(g.name)+' · 记录对局</h2><form><div class="fields">'+field('date','日期',r.date||now.toISOString().slice(0,10),'type=date required')+field('minutes','实际时长（分钟）',r.minutes,'type=number min=1 placeholder=选填')+pick('mode','计分方式',modes,r.mode||g.mode)+pick('result','团队结果',['胜利','失败'],r.result)+'</div><div id="quick"></div><p>玩家姓名　 /　 分数　 /　 名次</p><div id="players"></div><datalist id="names">'+options(playerNames())+'</datalist>'+button('＋ 添加玩家','addPlayer()')+'<div class="actions"><button class="gold">保存对局</button></div></form>')
 let f=$('form'),m=f.elements.mode
 m.onchange=()=>{f.elements.result.parentNode.hidden=m.value!==modes[3];all('.player').forEach(el=>{let [a,b,c]=el.querySelectorAll('input');b.required=m.selectedIndex<2;c.required=m.selectedIndex===2;c.disabled=m.selectedIndex!==2;c.placeholder=c.disabled?'自动':'名次'})}
-;(r.players||[{name:chosenPlayer}]).forEach(addPlayer);m.onchange()
+;(r.players||[{name:state.personal?.name||chosenPlayer}]).forEach(addPlayer);m.onchange()
 f.onsubmit=e=>{e.preventDefault()
 let players=all('.player').map(el=>{let [a,b,c]=el.querySelectorAll('input');return {name:a.value.trim(),score:b.value,rank:c.value}})
 if(!players.length||players.some(x=>!x.name)||new Set(players.map(x=>x.name)).size!==players.length)return alert('请填写玩家姓名，姓名不能重复')
 for(let x of players){if(m.selectedIndex<2)x.rank=1+players.filter(y=>(y.score-x.score)*(m.selectedIndex?-1:1)>0).length
 if(m.selectedIndex===3)x.rank=''
 if(+x.rank>players.length)return alert('名次超出人数')}
-let obj={id:r.id||uid(),game:g.id,title:g.name,date:f.elements.date.value,minutes:+f.elements.minutes.value,mode:m.value,result:m.selectedIndex===3?f.elements.result.value:'',players}
+let obj={id:r.id||uid(),game:g.id,title:g.name,date:f.elements.date.value,minutes:f.elements.minutes.value?+f.elements.minutes.value:null,mode:m.value,result:m.selectedIndex===3?f.elements.result.value:'',players}
 if(r.id)Object.assign(r,obj);else state.logs.unshift(obj)
 modal.close();save();if(!tab)detail(g)}
 }
-function addPlayer(x={}){$('#players').insertAdjacentHTML('beforeend','<div class="player"><input required list="names" placeholder="玩家" value="'+esc(x.name)+'"><input type=number step=any placeholder="分数" value="'+esc(x.score)+'"><input type=number min=1 value="'+esc(x.rank)+'">'+button('×','this.parentElement.remove()')+'</div>');$('form').elements.mode.onchange()}
+function addPlayer(x={}){$('#players').insertAdjacentHTML('beforeend','<div class="player"><input required list="names" placeholder="玩家" value="'+esc(x.name)+'"><input type=number step=any placeholder="分数" value="'+esc(x.score)+'"><input type=number min=1 value="'+esc(x.rank)+'">'+button('×','this.parentElement.remove();quickPlayers()')+'</div>');$('form').elements.mode.onchange();quickPlayers()}
 
 
+function personalPanel(){
+ const name=state.personal?.name
+ return '<section class="panel row identity"><span class="monogram">'+esc(name?Array.from(name)[0]:'♙')+'</span><div class="grow"><small>我的主资料</small><div>'+esc(name||'设置默认玩家')+'</div></div>'+button(name?'编辑资料':'设置资料','editPersonal()')+'</section>'
+}
+function editPersonal(){
+ const names=playerNames()
+ show('<h2>我的主资料</h2><p>新对局会把你放在第一行。沿用之前的昵称，就能接着统计原有战绩。</p><form>'+field('nickname','玩家昵称',state.personal?.name,'required maxlength=60 placeholder="输入昵称或点选下方玩家"')+'<div id="known" class="chips"></div><div class="actions">'+(state.personal?button('取消默认','clearPersonal()'):'')+'<button class="gold">保存主资料</button></div></form>')
+ const input=$('form').elements.nickname
+ for(const name of names)chip($('#known'),name,()=>{input.value=name})
+ $('form').onsubmit=e=>{
+   e.preventDefault()
+   const name=input.value.trim()
+   if(!name)return alert('请填写玩家昵称')
+   state.personal={name};chosenPlayer=name;chosenGame=''
+   modal.close();save()
+ }
+}
+function clearPersonal(){state.personal=null;chosenPlayer='';modal.close();save()}
+function chip(parent,name,click){
+ const btn=document.createElement('button')
+ btn.type='button';btn.textContent=name;btn.onclick=click;parent.append(btn)
+}
+function quickPlayers(){
+ const box=$('#quick')
+ if(!box)return
+ const inputs=all('.player input:first-child'),used=new Set(inputs.map(el=>el.value.trim()))
+ const known=[...new Set([state.personal?.name,...state.logs.flatMap(r=>r.players.map(x=>x.name))])].filter(name=>name&&!used.has(name))
+ box.innerHTML=known.length?'<small>点选加入</small><div class="chips"></div>':''
+ for(const name of known)chip(box.lastElementChild,name,()=>{
+   const blank=inputs.find(el=>!el.value.trim())
+   if(blank)blank.value=name
+   else addPlayer({name})
+   quickPlayers()
+ })
+ $('#players').oninput=e=>{if(e.target.hasAttribute('list'))quickPlayers()}
+}

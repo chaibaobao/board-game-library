@@ -38,7 +38,7 @@ dialog .cover img{width:auto;max-height:230px;max-width:min(72vw,340px)}
 #stage .cover:has(span),.tiles .cover:has(span),dialog .cover:has(span){width:145px}
 @media(max-width:800px){.tileArt{height:44vw;max-height:230px}.tiles .cover img{max-height:min(44vw,230px)}}
 .tiles .cover:hover{transform:translateY(-5px)}
-dialog,#page{width:min(94%,880px);margin:32px auto}dialog{background:#151921;color:inherit;padding:26px;border-radius:18px;max-width:630px;border:1px solid #ffffff29;margin:auto;max-height:90dvh}dialog::backdrop{background:#04060ac9;backdrop-filter:blur(8px)}.close{float:right;padding:3px 12px;font-size:21px}
+dialog,#page{width:min(94%,880px);margin:32px auto}dialog{background:#151921;color:inherit;padding:26px;border-radius:18px;max-width:630px;border:1px solid #ffffff29;margin:auto;max-height:90dvh}dialog::backdrop{background:#04060ac9;backdrop-filter:blur(8px)}.close{position:absolute;right:10px;top:10px;z-index:2;padding:3px 12px;font-size:21px}
 .row{flex-wrap:wrap;margin:12px 0}.panel{background:#ffffff06;border:1px solid var(--line);padding:14px;border-radius:12px;margin:12px 0}.grow{flex:1}.red{color:#ff998d}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}form label{display:grid;gap:4px;min-width:0;color:#ccc}form input,form select,textarea{width:100%;color:white}.wide{grid-column:1/-1}.player{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:6px;margin:8px 0}.player input{padding:9px 6px}
 @media(max-width:1050px){nav{position:static;transform:none;gap:14px}b{font-size:15px}}
@@ -75,3 +75,13 @@ summary{cursor:pointer}
 .gameStats{padding:18px}
 #page h3{margin-top:24px}
 @media(max-width:600px){.metrics{grid-template-columns:1fr 1fr}.metrics>div,.honor,.gameStats{padding:12px}.scores{font-size:13px}.metrics strong{font-size:22px}.metrics,.statFilters,.honors{gap:8px}.statFilters select{padding:10px 7px}}
+dialog>h2{padding-right:36px}
+dialog .cover img{max-width:min(68vw,340px)}
+dialog .close{width:34px;height:34px;padding:0;line-height:1}
+.rankBadge{border:1px solid #eac38752;color:var(--gold);font-variant-numeric:tabular-nums;border-radius:6px;padding:1px 8px}
+.identity .grow{font-size:18px;overflow-wrap:anywhere;min-width:80px}
+.monogram{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;font-size:22px;background:#423528;color:var(--gold)}
+#quick:not(:empty){margin:16px 0 6px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;max-height:114px;overflow:auto;margin-top:7px}
+.chips button{padding:6px 12px;border-radius:20px;color:var(--gold);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+dialog>div:first-of-type>.cover:has(img){margin-inline:auto}

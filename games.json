@@ -15,7 +15,9 @@
     "source": "BGG 条目快照",
     "bggId": 148228,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 246,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g2",
@@ -34,7 +36,9 @@
     "bggId": 318985,
     "coverVersion": 590804,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": null,
+    "rankDate": ""
   },
   {
     "id": "g3",
@@ -52,7 +56,9 @@
     "source": "BGG 条目快照",
     "bggId": 316554,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 6,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g4",
@@ -70,7 +76,9 @@
     "source": "BGG 条目快照",
     "bggId": 380607,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 73,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g5",
@@ -88,7 +96,9 @@
     "source": "BGG 条目快照",
     "bggId": 321608,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 41,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g6",
@@ -106,7 +116,9 @@
     "source": "BGG 条目快照",
     "bggId": 224517,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 1,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g7",
@@ -124,7 +136,9 @@
     "source": "BGG 条目快照",
     "bggId": 414317,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 48,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g8",
@@ -143,7 +157,9 @@
     "bggId": 326054,
     "coverVersion": 718498,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 9359,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g9",
@@ -161,7 +177,9 @@
     "source": "BGG 条目快照",
     "bggId": 128882,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 243,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g10",
@@ -179,7 +197,9 @@
     "source": "BGG 条目快照",
     "bggId": 115,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 1983,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g11",
@@ -198,7 +218,9 @@
     "bggId": 4174,
     "coverVersion": 617282,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 3695,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g12",
@@ -216,7 +238,9 @@
     "source": "BGG 条目快照",
     "bggId": 183394,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 47,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g13",
@@ -234,7 +258,9 @@
     "source": "BGG 条目快照",
     "bggId": 342942,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 2,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g14",
@@ -253,7 +279,9 @@
     "bggId": 271320,
     "coverVersion": 529882,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": null,
+    "rankDate": ""
   },
   {
     "id": "g15",
@@ -271,7 +299,9 @@
     "source": "BGG 条目快照",
     "bggId": 397449,
     "bestSource": "",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 20977,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g16",
@@ -289,7 +319,9 @@
     "source": "BGG 条目快照",
     "bggId": 150145,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 286,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g17",
@@ -307,7 +339,9 @@
     "source": "BGG 条目快照",
     "bggId": 225694,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 117,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g18",
@@ -325,7 +359,9 @@
     "source": "BGG 条目快照",
     "bggId": 426536,
     "bestSource": "",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": null,
+    "rankDate": ""
   },
   {
     "id": "g19",
@@ -343,7 +379,9 @@
     "source": "BGG 条目快照",
     "bggId": 306321,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 2262,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g20",
@@ -361,7 +399,9 @@
     "source": "BGG 条目快照",
     "bggId": 254640,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 159,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g21",
@@ -379,7 +419,9 @@
     "source": "BGG 条目快照",
     "bggId": 219215,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 1035,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g22",
@@ -397,7 +439,9 @@
     "source": "BGG 条目快照",
     "bggId": 129622,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 378,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g23",
@@ -415,7 +459,9 @@
     "source": "BGG 条目快照",
     "bggId": 416851,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 194,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g24",
@@ -433,7 +479,9 @@
     "source": "BGG 条目快照",
     "bggId": 432,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 676,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g25",
@@ -451,7 +499,9 @@
     "source": "BGG 条目快照",
     "bggId": 383053,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 11173,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g26",
@@ -469,7 +519,9 @@
     "source": "BGG 条目快照",
     "bggId": 271601,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 383,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g27",
@@ -487,7 +539,9 @@
     "source": "BGG 条目快照",
     "bggId": 413246,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 79,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g28",
@@ -506,7 +560,9 @@
     "bggId": 173346,
     "coverVersion": 558587,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 24,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g29",
@@ -524,7 +580,9 @@
     "source": "BGG 条目快照",
     "bggId": 372559,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 886,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g30",
@@ -542,7 +600,9 @@
     "source": "BGG 条目快照",
     "bggId": 163930,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 3464,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g31",
@@ -560,7 +620,9 @@
     "source": "BGG 条目快照",
     "bggId": 163412,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 150,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g32",
@@ -578,7 +640,9 @@
     "source": "BGG 条目快照",
     "bggId": 67919,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 5680,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g33",
@@ -596,7 +660,9 @@
     "source": "BGG 条目快照",
     "bggId": 400566,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 11038,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g34",
@@ -615,7 +681,9 @@
     "bggId": 271319,
     "coverVersion": 502987,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 942,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g35",
@@ -633,7 +701,9 @@
     "source": "BGG 条目快照",
     "bggId": 178900,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 162,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g36",
@@ -652,7 +722,9 @@
     "bggId": 343282,
     "coverVersion": 768834,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 3879,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g37",
@@ -671,7 +743,9 @@
     "bggId": 15512,
     "coverVersion": 449455,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 911,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g38",
@@ -689,7 +763,9 @@
     "source": "BGG 条目快照",
     "bggId": 294175,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 4176,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g39",
@@ -707,7 +783,9 @@
     "source": "BGG 条目快照",
     "bggId": 175549,
     "bestSource": "BGG 社区投票",
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 1745,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g40",
@@ -725,7 +803,9 @@
     "source": "BGG 条目快照",
     "bestSource": "BGG 社区投票",
     "bggId": 260605,
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 270,
+    "rankDate": "2026-12-31"
   },
   {
     "id": "g41",
@@ -744,6 +824,8 @@
     "bestSource": "BGG 社区投票",
     "bggId": 425428,
     "coverVersion": 722564,
-    "dataRevision": 7
+    "dataRevision": 7,
+    "bggRank": 954,
+    "rankDate": "2026-12-31"
   }
 ]
