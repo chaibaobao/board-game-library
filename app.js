@@ -6,7 +6,17 @@ let db,state,base,games,list=[],pos=0,tab=0,grid=false
 const labels=['收藏馆','对局记录','数据统计','管理'],levels=['轻度','中度','重度'],types=['德式','美式','毛线','其他'],modes=['高分获胜','低分获胜','手动排名','合作胜负'],uid=()=>crypto.randomUUID(),json=x=>JSON.stringify(x,null,2)
 const options=(a,v)=>a.map(x=>'<option '+(x==v?'selected':'')+'>'+esc(x)+'</option>').join('')
 const button=(s,act,c='')=>'<button type="button" class="'+c+'" onclick="'+act+'">'+s+'</button>'
-const level=g=>g.weight?levels[g.weight<2?0:g.weight<3.5?1:2]:g.level||'待核实'
+const level=g=>g.weight?levels[g.weight<2?0:g.weight<3.5?1:2]:g.level||'未填写'
+function bestRange(value){
+let parts=String(value??'').trim().match(/^([1-9][0-9]?)(?: *[-–—~至] *([1-9][0-9]?))?$/)
+if(!parts)return null
+let low=+parts[1],high=+(parts[2]||parts[1])
+return low<=high?[low,high]:null
+}
+function fitsBest(g,n){
+let pair=bestRange(g.best)
+return !!pair&&(n===13?pair[1]>=13:n>=pair[0]&&n<=pair[1])
+}
 const plays=g=>state.logs.filter(r=>r.game===g.id)
 const img=g=>state.images[g.cover]||window.embedded?.[g.cover]||g.cover
 const art=g=>img(g)?'<img class="'+({768834:'catBox',449455:'incaBox',718498:'coldBox',617282:'boatBox'}[g.coverVersion]||'')+'" draggable="false" alt="'+esc(g.name)+'" src="'+esc(img(g))+'">':'<span>'+esc(g.name)+'</span>'
@@ -20,7 +30,7 @@ req.onerror=()=>alert('请允许浏览器使用本地存储')
 req.onsuccess=()=>{db=req.result;let read=db.transaction('data').objectStore('data').get('library')
 read.onsuccess=()=>{state=read.result||{edits:{},deleted:[],images:{},logs:[]};render()}}
 }
-$('#filters').innerHTML=[['全部分类',...types],['全部人数',1,2,3,4,5,6,7,'8+'],['全部重度',...levels,'待核实'],['全部状态','已玩','未玩'],['收藏顺序','重度从低到高','重度从高到低','游玩最多']].map(a=>'<select aria-label="'+a[0]+'">'+options(a)+'</select>').join('')+'<label><input type="checkbox"> 仅最佳人数</label>'+button('重置','reset()')
+$('#filters').innerHTML=[['全部分类',...types],['全部人数',1,2,3,4,5,6,7,8,9,10,11,12,'13+'],['全部重度',...levels,'未填写'],['全部状态','已玩','未玩'],['收藏顺序','重度从低到高','重度从高到低','游玩最多']].map(a=>'<select aria-label="'+a[0]+'">'+options(a)+'</select>').join('')+'<label><input type="checkbox"> 仅最佳人数</label>'+button('重置','reset()')
 function reset(){all('#filters select').forEach(x=>x.selectedIndex=0);$('#filters input').checked=false;$('#q').value='';pos=0;render()}
 $('#filter').onclick=()=>{$('#filters').hidden=!$('#filters').hidden;$('#filter').classList.toggle('active',!$('#filters').hidden)}
 $('#q').oninput=$('#filters').onchange=()=>{pos=0;render()}
@@ -32,7 +42,7 @@ $('nav').innerHTML=labels.map((l,i)=>button(l,'tab='+i+';render()',tab===i?'acti
 $('#shelf').hidden=!!tab;$('#page').hidden=!tab
 if(tab){$('#page').innerHTML='<h2>'+labels[tab]+'</h2>'+[null,()=>historyView(state.logs),()=>stats(state.logs)+games.filter(g=>plays(g).length).sort((a,b)=>plays(b).length-plays(a).length).map(g=>'<div class="panel">'+esc(g.name)+stats(plays(g),true)+'</div>').join(''),manage][tab]();return}
 let [t,n,l,p,o]=all('#filters select').map(x=>x.selectedIndex),best=$('#filters input').checked
-list=games.filter(g=>(g.name+' '+g.en).toLowerCase().includes($('#q').value.trim().toLowerCase())&&(!t||g.type===types[t-1])&&(!l||level(g)===([...levels,'待核实'])[l-1])&&(!n||(best?(n===8?g.best>=8:g.best==n):g.max>=n&&(n===8||g.min<=n)))&&(!p||!!plays(g).length===(p===1)))
+list=games.filter(g=>(g.name+' '+g.en).toLowerCase().includes($('#q').value.trim().toLowerCase())&&(!t||g.type===types[t-1])&&(!l||level(g)===([...levels,'未填写'])[l-1])&&(best?(n?fitsBest(g,n):!!bestRange(g.best)):(!n||g.max>=n&&(n===13||g.min<=n)))&&(!p||!!plays(g).length===(p===1)))
 if(o)list.sort((a,b)=>o===3?plays(b).length-plays(a).length:!a.weight-!b.weight||(a.weight-b.weight)*(o===1?1:-1))
 $('#count').textContent=list.length+' 款桌游';$('#flow').classList.toggle('active',!grid);$('#grid').classList.toggle('active',grid)
 if(pos>=list.length)pos=0
@@ -76,11 +86,19 @@ all('#stage .cover').forEach(e=>{if(!keep.includes(e))e.remove()});arrange()
 $('.info').innerHTML='<div class="idx">'+String(pos+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')+'</div>'+profile(current())+'<div class="actions">'+button('查看详情 · '+plays(current()).length+' 局','detail(current())')+button('＋ 记录对局','record(current())','gold')+'</div>'
 }
 document.onkeydown=e=>{if(!tab&&!grid&&!modal.open&&!e.target.matches('input,select')&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)}
-function profile(g){return '<h1>'+esc(g.name)+'</h1><div class="english">'+esc(g.en)+'</div><div class="meta"><span class="tag">'+esc(g.type)+'</span><span><i>'+icon('people')+'</i>'+(!g.min?'人数待核实':g.min+(g.min==g.max?'':'–'+g.max)+' 人')+'</span><span><i>'+icon('star')+'</i>最佳 '+(g.best?g.best+' 人':'待核实')+'</span><span><i>'+icon('time')+'</i>'+(g.minutes?esc(g.minutes)+' 分钟':'时长待核实')+'</span><span style="color:'+(['#91d5ae','#efbd68','#f28f81'][levels.indexOf(level(g))]||'#aaa')+'">● '+esc(level(g))+' '+(g.weight?Number(g.weight).toFixed(2):'')+'</span></div><p>'+esc(g.intro)+'</p>'}
+function profile(g){
+let pair=bestRange(g.best),difficulty=levels.indexOf(level(g))
+let meta=['<span class="tag">'+esc(g.type)+'</span>']
+function add(k,s){meta.push('<span><i>'+icon(k)+'</i>'+esc(s)+'</span>')}
+if(g.min)add('people',g.min+(g.min==g.max?'':'–'+g.max)+' 人')
+if(pair)add('star','最佳 '+(pair[0]===pair[1]?pair[0]:pair.join('–'))+' 人')
+if(g.minutes)add('time',g.minutes+' 分钟')
+if(difficulty>=0)meta.push('<span style="color:'+['#91d5ae','#efbd68','#f28f81'][difficulty]+'">● '+levels[difficulty]+' '+(g.weight?Number(g.weight).toFixed(2):'')+'</span>')
+return '<h1>'+esc(g.name)+'</h1><div class="english">'+esc(g.en)+'</div><div class="meta">'+meta.join('')+'</div><p>'+esc(g.intro)+'</p>'}
 function show(s){modal.innerHTML=button('×','modal.close()','close')+s;modal.showModal();modal.scrollTop=0}
 function find(id){return games.find(g=>g.id===id)}
 function ref(g){return 'find(&quot;'+g.id+'&quot;)'}
-function detail(g){show('<div style="text-align:center"><div class="cover" style="width:fit-content;max-width:100%;margin:auto">'+art(g)+'</div>'+profile(g)+'<small>人数、时长与重度来源 · '+esc(g.source)+(g.best?'　最佳人数 · '+(g.source==='手动录入'?'手动录入':'BGG 2022'):'')+'</small><div class="actions">'+button('编辑资料','edit('+ref(g)+')')+button('＋ 记录对局','record('+ref(g)+')','gold')+'</div></div>'+stats(plays(g),true)+'<h3>历史对局</h3>'+historyView(plays(g)))}
+function detail(g){show('<div style="text-align:center"><div class="cover" style="width:fit-content;max-width:100%;margin:auto">'+art(g)+'</div>'+profile(g)+'<small>资料来源 · '+esc(g.source)+(g.best?'　最佳人数 · '+(g.source==='手动录入'?'手动录入':esc(g.bestSource||'BGG 2022')):'')+'</small><div class="actions">'+button('编辑资料','edit('+ref(g)+')')+button('＋ 记录对局','record('+ref(g)+')','gold')+'</div></div>'+stats(plays(g),true)+'<h3>历史对局</h3>'+historyView(plays(g)))}
 function stats(rs,single=false){
 let me=rs.flatMap(r=>r.players.filter(x=>x.name==='Chaiball').map(x=>({...x,win:r.result?r.result==='胜利':x.rank==1}))),scores=me.filter(x=>x.score!=='').map(x=>+x.score),min=rs.reduce((s,r)=>s+Number(r.minutes),0)
 return '<div class="row panel">'+(single?'':'收藏 '+games.length+' 款　已玩 '+new Set(rs.map(r=>r.game)).size+' 款　')+rs.length+' 局　'+(single?'平均 '+(rs.length?Math.round(min/rs.length):0):'累计 '+min)+' 分钟　Chaiball 胜率 '+(me.length?Math.round(me.filter(x=>x.win).length/me.length*100)+'%':'—')+(single&&scores.length?'　最高分 '+Math.max(...scores):'')+'</div>'}
@@ -106,4 +124,5 @@ if(r.id)Object.assign(r,obj);else state.logs.unshift(obj)
 modal.close();save();if(!tab)detail(g)}
 }
 function addPlayer(x={}){$('#players').insertAdjacentHTML('beforeend','<div class="player"><input required list="names" placeholder="玩家" value="'+esc(x.name)+'"><input type=number step=any placeholder="分数" value="'+esc(x.score)+'"><input type=number min=1 value="'+esc(x.rank)+'">'+button('×','this.parentElement.remove()')+'</div>');$('form').elements.mode.onchange()}
+
 

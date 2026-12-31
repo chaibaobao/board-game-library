@@ -4,7 +4,7 @@
 
 ## 浏览和记录
 
-点击两侧封面、拖动、触屏滑动或按方向键切换。点击中央封面查看资料与历史。筛选中的 8+ 表示能容纳至少 8 人。随机按钮只在结果中抽取。
+点击两侧封面、拖动、触屏滑动或按方向键切换。点击中央封面查看资料与历史。筛选中的 1 至 12 人可逐一选择，13+ 表示能容纳至少 13 人。最佳人数支持单个数字或连续范围，例如 6-8，空白字段在展示时隐藏。随机按钮只在结果中抽取。
 
 在「记录对局」填写玩家和时长。高分或低分模式按分数自动排名，同分并列，下一名跳号。手动模式允许不填分数，合作模式共用胜负。玩家姓名从已有记录中建议。本人按 Chaiball 精确识别，并列第一计胜。统计只包含当前浏览器中已录入的记录。
 
@@ -22,7 +22,7 @@
 
 ## 数据说明
 
-- 按 BGG 编号匹配 [2025 年数据集](https://www.kaggle.com/datasets/chik0di/board-games-dataset-complete-features) 的人数、时间和复杂度，缺失时采用 [2022 年 BGG 历史数据](https://www.kaggle.com/datasets/threnjen/board-games-database-from-boardgamegeek) 的人数、厂商时长和重度。最佳人数来自后者的 BestPlayers 单一推荐值。年份指数据集版本，非实时数据，分数保留两位。具体编号见 games.json。
+- 按 BGG 编号匹配 [2025 年数据集](https://www.kaggle.com/datasets/chik0di/board-games-dataset-complete-features) 的人数、时间和复杂度，缺失时采用 [2022 年 BGG 历史数据](https://www.kaggle.com/datasets/threnjen/board-games-database-from-boardgamegeek) 的人数、厂商时长和重度。最佳人数优先采用收藏者核对值与豪华版 BGG 投票，其他采用后者的 BestPlayers 推荐值。三款豪华版的重度取自 BGG Data Full 快照。年份指数据集版本，非实时数据，分数保留两位。具体编号见 games.json。
 - [冰冷的她醒来之前](https://gamemarket.jp/game/177382)、《瞎掰王》、[血与刃的白蔷薇](https://www.186996.com/Boardgame/BladesRose.html) 的人数和时长为非 BGG 资料。没有核实的项目保留空值。葡萄酒庄园按 Essential Edition，情书按早期版，骇浪求生按 Lifeboat，风声按 The Message。
-- sources.tsv 列出原图链接和尺寸。封面仅作收藏识别，权利归各发行方和原作者。哈姆农场和行动代号采用收藏者供图，8 张采用指定 BGG 版本，其他按编号从 [BGG Data Full](https://www.kaggle.com/datasets/sylvainballerini/bgg-data-full) 与历史快照匹配。图片按原始比例适配屏幕，不代表盒子的实际厘米尺寸。部分为英文版、其他版次、盒装实拍或低分辨率图。未配图的游戏显示名称。备份压缩使用 fflate，许可见 fflate-LICENSE.txt。
+- sources.tsv 列出原图链接和尺寸。封面仅作收藏识别，权利归各发行方和原作者。哈姆农场、行动代号和血与刃的白蔷薇采用收藏者供图，8 张采用指定 BGG 版本，其他按编号从 [BGG Data Full](https://www.kaggle.com/datasets/sylvainballerini/bgg-data-full) 与历史快照匹配。图片按原始比例适配屏幕，不代表盒子的实际厘米尺寸。部分为英文版、其他版次、盒装实拍或低分辨率图。未配图的游戏显示名称。备份压缩使用 fflate，许可见 fflate-LICENSE.txt。
 

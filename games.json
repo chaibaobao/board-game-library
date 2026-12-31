@@ -17,20 +17,21 @@
   },
   {
     "id": "g2",
-    "name": "波多黎各",
+    "name": "波多黎各（豪华版）",
     "en": "Puerto Rico",
     "intro": "来到加勒比海，在种植园与港口之间安排生产。每次选择角色，所有人都能跟着行动，何时装船、何时建造才能占得先机？",
     "type": "德式",
-    "min": 3,
+    "min": 2,
     "max": 5,
     "best": 4,
-    "minutes": "90–150",
-    "weight": 3.27,
+    "minutes": "70–120",
+    "weight": 3.04,
     "mode": "高分获胜",
     "cover": "covers/2.webp",
-    "source": "BGG · 2025",
-    "bggId": 3076,
-    "coverVersion": 590804
+    "source": "BGG 豪华版 · 重度为历史快照",
+    "bggId": 318985,
+    "coverVersion": 590804,
+    "bestSource": "BGG 豪华版"
   },
   {
     "id": "g3",
@@ -56,13 +57,14 @@
     "type": "德式",
     "min": 1,
     "max": 4,
-    "best": "",
+    "best": 3,
     "minutes": "75–150",
     "weight": 4,
     "mode": "高分获胜",
     "cover": "covers/4.webp",
     "source": "BGG · 2025",
-    "bggId": 380607
+    "bggId": 380607,
+    "bestSource": "收藏者核对"
   },
   {
     "id": "g5",
@@ -72,13 +74,14 @@
     "type": "德式",
     "min": 2,
     "max": 4,
-    "best": "",
+    "best": 4,
     "minutes": "90–180",
     "weight": 4.23,
     "mode": "高分获胜",
     "cover": "covers/5.webp",
     "source": "BGG · 2025",
-    "bggId": 321608
+    "bggId": 321608,
+    "bestSource": "收藏者核对"
   },
   {
     "id": "g6",
@@ -104,13 +107,14 @@
     "type": "德式",
     "min": 1,
     "max": 4,
-    "best": "",
+    "best": "2-3",
     "minutes": "30–45",
     "weight": 2,
     "mode": "高分获胜",
     "cover": "covers/7.webp",
     "source": "BGG · 2025",
-    "bggId": 414317
+    "bggId": 414317,
+    "bestSource": "收藏者核对"
   },
   {
     "id": "g8",
@@ -120,14 +124,15 @@
     "type": "毛线",
     "min": 3,
     "max": 6,
-    "best": "",
+    "best": 5,
     "minutes": "10–20",
-    "weight": "",
+    "weight": 1.64,
     "mode": "高分获胜",
     "cover": "covers/8.webp",
-    "source": "规则资料",
+    "source": "规则资料及收藏者核对",
     "bggId": 326054,
-    "coverVersion": 718498
+    "coverVersion": 718498,
+    "bestSource": "收藏者核对"
   },
   {
     "id": "g9",
@@ -212,35 +217,36 @@
   },
   {
     "id": "g14",
-    "name": "勃艮第城堡",
+    "name": "勃艮第城堡（豪华版）",
     "en": "The Castles of Burgundy",
     "intro": "作为勃艮第的领主，你将掷出两颗骰子，挑选地块，把牧场、城镇与城堡连成繁荣的领地。巧用工人改变点数，完成关键的一块。",
     "type": "德式",
-    "min": 2,
+    "min": 1,
     "max": 4,
     "best": 2,
-    "minutes": "30–90",
-    "weight": 2.97,
+    "minutes": "70–120",
+    "weight": 2.91,
     "mode": "高分获胜",
     "cover": "covers/14.webp",
-    "source": "BGG · 2025",
-    "bggId": 84876,
-    "coverVersion": 529882
+    "source": "BGG 豪华版 · 重度为历史快照",
+    "bggId": 271320,
+    "coverVersion": 529882,
+    "bestSource": "BGG 豪华版"
   },
   {
     "id": "g15",
     "name": "哈姆农场",
-    "en": "",
+    "en": "HAM-FARM",
     "intro": "从饲养小仓鼠起步，招募各有所长的伙伴，经营一家全是仓鼠的公司。逐步调整牌库，让新成员的能力与老搭档配合起来。",
     "type": "德式",
-    "min": "",
-    "max": "",
+    "min": 1,
+    "max": 5,
     "best": "",
     "minutes": "",
     "weight": "",
     "mode": "高分获胜",
     "cover": "covers/15.webp",
-    "source": "待核实",
+    "source": "收藏者提供",
     "bggId": 397449
   },
   {
@@ -278,17 +284,17 @@
   {
     "id": "g18",
     "name": "屁者先知",
-    "en": "",
+    "en": "Pizhe Xianzhi",
     "intro": "电梯里混进了会在特定楼层放屁的神秘乘客。提前押下行动牌应对危机，再从众人的反应中找出嫌疑人，发起投票。",
     "type": "毛线",
-    "min": "",
-    "max": "",
+    "min": 5,
+    "max": 10,
     "best": "",
-    "minutes": "",
-    "weight": "",
+    "minutes": "15–45",
+    "weight": 2,
     "mode": "手动排名",
     "cover": "covers/18.webp",
-    "source": "待核实",
+    "source": "收藏者核对",
     "bggId": 426536
   },
   {
@@ -299,13 +305,14 @@
     "type": "毛线",
     "min": 4,
     "max": 11,
-    "best": "",
+    "best": "6-8",
     "minutes": "30",
     "weight": 1.5,
     "mode": "手动排名",
     "cover": "covers/19.webp",
     "source": "BGG · 2022",
-    "bggId": 306321
+    "bggId": 306321,
+    "bestSource": "收藏者核对"
   },
   {
     "id": "g20",
@@ -363,13 +370,14 @@
     "type": "德式",
     "min": 2,
     "max": 5,
-    "best": "",
+    "best": 2,
     "minutes": "10–25",
     "weight": 1.73,
     "mode": "高分获胜",
     "cover": "covers/23.webp",
     "source": "BGG · 2025",
-    "bggId": 416851
+    "bggId": 416851,
+    "bestSource": "收藏者核对"
   },
   {
     "id": "g24",
@@ -395,13 +403,14 @@
     "type": "毛线",
     "min": 3,
     "max": 9,
-    "best": "",
+    "best": "6-7",
     "minutes": "30",
-    "weight": "",
+    "weight": 1.33,
     "mode": "高分获胜",
     "cover": "covers/25.webp",
-    "source": "规则资料",
-    "bggId": 383053
+    "source": "规则资料及收藏者核对",
+    "bggId": 383053,
+    "bestSource": "收藏者核对"
   },
   {
     "id": "g26",
@@ -411,13 +420,14 @@
     "type": "毛线",
     "min": 5,
     "max": 11,
-    "best": "",
+    "best": "8-11",
     "minutes": "45–90",
     "weight": 2.15,
     "mode": "手动排名",
     "cover": "covers/26.webp",
     "source": "BGG · 2025",
-    "bggId": 271601
+    "bggId": 271601,
+    "bestSource": "收藏者核对"
   },
   {
     "id": "g27",
@@ -427,13 +437,14 @@
     "type": "毛线",
     "min": 2,
     "max": 5,
-    "best": "",
+    "best": 4,
     "minutes": "30",
     "weight": 1.95,
     "mode": "合作胜负",
     "cover": "covers/27.webp",
     "source": "BGG · 2025",
-    "bggId": 413246
+    "bggId": 413246,
+    "bestSource": "收藏者核对"
   },
   {
     "id": "g28",
@@ -460,13 +471,14 @@
     "type": "毛线",
     "min": 1,
     "max": 4,
-    "best": "",
+    "best": "2-3",
     "minutes": "25–30",
     "weight": 1.3,
     "mode": "高分获胜",
     "cover": "covers/29.webp",
     "source": "BGG · 2025",
-    "bggId": 372559
+    "bggId": 372559,
+    "bestSource": "收藏者核对"
   },
   {
     "id": "g30",
@@ -476,13 +488,14 @@
     "type": "毛线",
     "min": 2,
     "max": 5,
-    "best": "",
+    "best": 4,
     "minutes": "30",
     "weight": 1.65,
     "mode": "高分获胜",
     "cover": "covers/30.webp",
     "source": "BGG · 2022",
-    "bggId": 163930
+    "bggId": 163930,
+    "bestSource": "收藏者核对"
   },
   {
     "id": "g31",
@@ -508,46 +521,49 @@
     "type": "毛线",
     "min": 3,
     "max": 9,
-    "best": "",
+    "best": "7-8",
     "minutes": "60",
     "weight": 2.46,
     "mode": "手动排名",
     "cover": "covers/32.webp",
     "source": "BGG · 2022",
-    "bggId": 67919
+    "bggId": 67919,
+    "bestSource": "收藏者核对"
   },
   {
     "id": "g33",
     "name": "血与刃的白蔷薇",
-    "en": "Rose of Blood and Blade",
+    "en": "Blades & Rose",
     "intro": "白蔷薇的信徒正准备一场复活仪式，血刃刺客已经混入人群。隐藏身份，判断同伴，让关键人物在对手出手之前抵达安全之地。",
     "type": "毛线",
     "min": 5,
     "max": 10,
-    "best": "",
+    "best": 7,
     "minutes": "20",
-    "weight": "",
+    "weight": 1.83,
     "mode": "手动排名",
     "cover": "covers/33.webp",
-    "source": "规则资料",
-    "bggId": 400566
+    "source": "规则资料及收藏者核对",
+    "bggId": 400566,
+    "bestSource": "收藏者核对"
   },
   {
     "id": "g34",
-    "name": "拉斯维加斯",
-    "en": "Las Vegas",
-    "intro": "带上骰子走进六家赌场，挑一个点数把对应骰子全部押上。多数能拿走大钞，可一旦与别人数量相同，双方就会一起出局。",
+    "name": "拉斯维加斯（豪华版）",
+    "en": "Las Vegas Royale",
+    "intro": "在六家赌场里掷骰下注，争取最大的钞票。同点数的骰子必须一起放，数量相同的玩家会互相抵消。豪华版还可以加入不同的赌场板块，让每次下注都有新的选择。",
     "type": "毛线",
     "min": 2,
     "max": 5,
-    "best": 4,
-    "minutes": "30",
-    "weight": 1.17,
+    "best": "4-5",
+    "minutes": "45–60",
+    "weight": 1.45,
     "mode": "高分获胜",
     "cover": "covers/34.webp",
-    "source": "BGG · 2025",
-    "bggId": 117959,
-    "coverVersion": 502987
+    "source": "BGG 豪华版 · 重度为历史快照",
+    "bggId": 271319,
+    "coverVersion": 502987,
+    "bestSource": "BGG 豪华版"
   },
   {
     "id": "g35",
@@ -571,16 +587,17 @@
     "en": "Exploding Kittens: Recipes for Disaster",
     "intro": "按照不同的灾难菜谱搭配牌库，轮流抽牌，设法避开爆炸猫。偷看未来、跳过回合，或者在最后关头用拆除牌逃过一劫。",
     "type": "毛线",
-    "min": "",
-    "max": "",
-    "best": "",
-    "minutes": "",
-    "weight": "",
+    "min": 2,
+    "max": 5,
+    "best": 5,
+    "minutes": "15",
+    "weight": 1.27,
     "mode": "手动排名",
     "cover": "covers/36.webp",
-    "source": "待核实",
+    "source": "收藏者核对",
     "bggId": 343282,
-    "coverVersion": 768834
+    "coverVersion": 768834,
+    "bestSource": "收藏者核对"
   },
   {
     "id": "g37",
@@ -607,13 +624,14 @@
     "type": "毛线",
     "min": 4,
     "max": 8,
-    "best": "",
+    "best": "6-8",
     "minutes": "15",
     "weight": 1,
     "mode": "手动排名",
     "cover": "covers/38.webp",
     "source": "BGG · 2022",
-    "bggId": 294175
+    "bggId": 294175,
+    "bestSource": "收藏者核对"
   },
   {
     "id": "g39",
@@ -623,12 +641,13 @@
     "type": "毛线",
     "min": 4,
     "max": 12,
-    "best": "",
+    "best": "7-8",
     "minutes": "25–35",
     "weight": 2.1,
     "mode": "手动排名",
     "cover": "covers/39.webp",
     "source": "BGG · 2025",
-    "bggId": 175549
+    "bggId": 175549,
+    "bestSource": "收藏者核对"
   }
 ]
