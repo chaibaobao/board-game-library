@@ -1,3 +1,9 @@
+function formatDuration(value){
+  const total=Math.round(Number(value))
+  if(!Number.isSafeInteger(total)||total<1)return '—'
+  const h=Math.floor(total/60),m=total%60
+  return [h?h+' 小时':'',m?m+' 分钟':''].filter(Boolean).join(' ')
+}
 let chosenPlayer='',chosenGame=''
 const playerNames=()=>[...new Set([state.personal?.name,...state.logs.flatMap(r=>r.players.map(x=>x.name))].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN'))
 const pct=(w,n)=>n?Number((100*w/n).toFixed(1))+'%':'—'
@@ -17,8 +23,8 @@ function standings(rounds){
 }
 function playerTable(rows){
   if(!rows.length)return ''
-  return '<table class="scores"><thead><tr><th>玩家</th><th>胜 / 局</th><th>胜率</th><th>分钟</th></tr></thead><tbody>'+
-    rows.map(x=>'<tr class="'+(chosenPlayer===x.name?'highlight':'')+'"><td>'+esc(x.name)+'</td><td>'+x.wins+' / '+x.count+'</td><td>'+pct(x.wins,x.count)+'</td><td>'+(x.minutes||'—')+'</td></tr>').join('')+'</tbody></table>'
+  return '<table class="scores"><thead><tr><th>玩家</th><th>胜 / 局</th><th>胜率</th><th>时长</th></tr></thead><tbody>'+
+    rows.map(x=>'<tr class="'+(chosenPlayer===x.name?'highlight':'')+'"><td>'+esc(x.name)+'</td><td>'+x.wins+' / '+x.count+'</td><td>'+pct(x.wins,x.count)+'</td><td>'+formatDuration(x.minutes)+'</td></tr>').join('')+'</tbody></table>'
 }
 function recordLine(label,name,value,sub){
   return '<div class="honor"><small>'+label+'</small><strong>'+esc(name)+'</strong><span>'+esc(value)+'</span><small>'+esc(sub)+'</small></div>'
@@ -47,7 +53,7 @@ function leaders(rs){
 function stats(rs){
   if(!rs.length)return ''
   const timed=rs.filter(hasTime)
-  return '<div class="panel"><strong>共 '+rs.length+' 局'+(timed.length?' · 平均 '+Math.round(durationOf(timed)/timed.length)+' 分钟（'+timed.length+' 局已计时）':'')+'</strong>'+leaders(rs)+playerTable(standings(rs))+'</div>'
+  return '<div class="panel"><strong>共 '+rs.length+' 局'+(timed.length?' · 平均 '+formatDuration(durationOf(timed)/timed.length)+'（'+timed.length+' 局已计时）':'')+'</strong>'+leaders(rs)+playerTable(standings(rs))+'</div>'
 }
 function metric(label,value){
   return '<div><small>'+label+'</small><strong>'+value+'</strong></div>'
@@ -63,14 +69,14 @@ function statsPage(){
   const mine=rounds.filter(r=>!chosenPlayer||playedBy(r,chosenPlayer))
   const rows=standings(mine),me=rows.find(x=>x.name===chosenPlayer)
   const filters='<div class="statFilters">'+statFilter('全部玩家',people.map(n=>[n,n]),chosenPlayer,'chosenPlayer')+statFilter('全部游戏',[...titles],chosenGame,'chosenGame')+'</div>'
-  const summary='<div class="metrics">'+metric('游玩局数',mine.length)+metric('已记录时长（分钟）',durationOf(mine)||'—')+
+  const summary='<div class="metrics">'+metric('游玩局数',mine.length)+metric('已记录时长',formatDuration(durationOf(mine)))+
     (chosenPlayer?metric('胜局',me?.wins||0)+metric('个人胜率',me?pct(me.wins,me.count):'—'):metric('玩过的游戏',new Set(mine.map(r=>r.game)).size)+metric('参与玩家',rows.length))+'</div>'
   if(!mine.length)return filters+summary+'<div class="panel"><h3>'+(state.logs.length?'这位玩家还没玩过这款游戏':'还没有对局记录')+'</h3><p>在收藏馆选择游戏，点击「记录对局」。填写各位玩家的名字后，就能查看每个人的胜率和单款游戏纪录。</p>'+button('返回收藏馆','tab=0;render()')+'</div>'
   const group=new Map()
   for(const r of rounds){if(!group.has(r.game))group.set(r.game,[]);group.get(r.game).push(r)}
   const cards=[...group.entries()].filter(([,rs])=>!chosenPlayer||rs.some(r=>playedBy(r,chosenPlayer))).sort((a,b)=>b[1].length-a[1].length).map(([id,rs])=>{
     const g=find(id),allRows=standings(rs),person=allRows.find(x=>x.name===chosenPlayer)
-    const body=person?'<div class="personal">'+esc(person.name)+' · '+person.wins+' 胜 / '+person.count+' 局 · '+pct(person.wins,person.count)+(person.minutes?' · '+person.minutes+' 分钟':'')+'</div>':''
+    const body=person?'<div class="personal">'+esc(person.name)+' · '+person.wins+' 胜 / '+person.count+' 局 · '+pct(person.wins,person.count)+(person.minutes?' · '+formatDuration(person.minutes):'')+'</div>':''
     return '<article class="panel gameStats"><div class="row">'+(g?'<div class="miniArt">'+art(g,true)+'</div>':'')+'<strong class="grow">'+esc(titles.get(id))+'</strong><small>共 '+rs.length+' 局</small></div>'+body+leaders(rs)+'<details><summary>查看全部玩家 · '+allRows.length+' 人</summary>'+playerTable(allRows)+'</details></article>'
   }).join('')
   return filters+summary+(!chosenPlayer?'<details class="panel" open><summary>玩家统计</summary>'+playerTable(rows)+'</details>':'')+

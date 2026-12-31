@@ -85,3 +85,23 @@ dialog .close{width:34px;height:34px;padding:0;line-height:1}
 .chips{display:flex;gap:7px;flex-wrap:wrap;max-height:114px;overflow:auto;margin-top:7px}
 .chips button{padding:6px 12px;border-radius:20px;color:var(--gold);max-width:100%;overflow:hidden;text-overflow:ellipsis}
 dialog>div:first-of-type>.cover:has(img){margin-inline:auto}
+
+.matchForm .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;margin-top:14px}
+.matchForm label{grid-template-columns:minmax(0,1fr);gap:6px;font-size:14px}
+.matchForm .fields :is(input,select){height:46px;min-width:0;max-width:100%;font-size:16px;padding:8px 11px}
+.matchForm input[type=date]{display:block;box-sizing:border-box;width:100%;-webkit-min-logical-width:0}
+.matchForm input::-webkit-date-and-time-value{text-align:left;margin:0}
+.minuteBox{position:relative;display:block;min-width:0}
+.matchForm #actualMinutes{padding-right:55%;appearance:textfield;-moz-appearance:textfield}
+#actualMinutes::-webkit-inner-spin-button{appearance:none}
+#converted{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:13px;pointer-events:none;max-width:54%;text-align:right;overflow-wrap:anywhere;line-height:1.3}
+.scoring{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.scoring label:first-child:has(+label[hidden]){grid-column:1/-1}
+.matchForm .player,.playerLabels{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 36px;gap:7px}
+.playerLabels{margin-top:16px;color:var(--mut);font-size:14px}
+.matchForm .player button{padding:0}
+.matchForm .player input{font-size:16px}
+.scores :is(th,td):first-child{width:26%}
+.scores :is(th,td):last-child{width:33%;text-wrap:balance}
+.metrics strong{font-size:clamp(18px,4.8vw,24px);overflow-wrap:anywhere}
+@media(max-width:580px){.matchForm .fields{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}.matchForm label{gap:4px}.scoring{padding-bottom:14px}}
