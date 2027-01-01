@@ -28,7 +28,7 @@ function fitsBest(g,n){
 let best=bestRange(g.best)
 return !!best&&(n===13?best.max>=13:best.counts.has(n))
 }
-const plays=g=>state.logs.filter(r=>r.game===g.id)
+const plays=g=>visibleLogs().filter(r=>r.game===g.id)
 const img=g=>state.images[g.cover]||window.embedded?.[g.cover]||g.cover
 const art=(g,lazy=false)=>img(g)?'<img '+(lazy?'loading="lazy" ':'')+'draggable="false" alt="'+esc(g.name)+'" src="'+esc(img(g))+'">':'<span>'+esc(g.name)+'</span>'
 const current=()=>list[pos]
@@ -57,7 +57,7 @@ let req=indexedDB.open('chaiball-library-v1',1)
 req.onupgradeneeded=()=>req.result.createObjectStore('data')
 req.onerror=()=>alert('请允许浏览器使用本地存储')
 req.onsuccess=()=>{db=req.result;let read=db.transaction('data').objectStore('data').get('library')
-read.onsuccess=()=>{state=read.result||{edits:{},deleted:[],images:{},logs:[]};Object.values(state.edits).forEach(migrateCategory);render()}}
+read.onsuccess=()=>{state=read.result||{edits:{},deleted:[],images:{},logs:[]};Object.values(state.edits).forEach(migrateCategory);initShared();render()}}
 }
 $('#filters').innerHTML=[['全部分类',...types],['全部人数',1,2,3,4,5,6,7,8,9,10,11,12,'13+'],['全部重度',...levels,'未填写'],['全部状态','已玩','未玩'],['收藏顺序','重度从低到高','重度从高到低','游玩最多']].map(a=>'<select aria-label="'+a[0]+'">'+options(a)+'</select>').join('')+'<label><input type="checkbox"> 仅最佳人数</label>'+button('重置','reset()')
 function reset(){all('#filters select').forEach(x=>x.selectedIndex=0);$('#filters input').checked=false;$('#q').value='';pos=0;render()}
@@ -69,7 +69,7 @@ function render(){
 games=[...new Map([...base,...Object.values(state.edits)].map(g=>[g.id,g])).values()].filter(g=>!state.deleted.includes(g.id))
 $('nav').innerHTML=labels.map((l,i)=>button(l,'tab='+i+';render()',tab===i?'active':'')).join('')
 $('#shelf').hidden=!!tab;$('#page').hidden=!tab
-if(tab){$('#page').innerHTML='<h2>'+labels[tab]+'</h2>'+[null,()=>historyView(state.logs),statsPage,manage][tab]();if(tab===3){paintOffline();if(service&&!progress?.busy)requestSync()};return}
+if(tab){$('#page').innerHTML='<h2>'+labels[tab]+'</h2>'+(liveSite&&tab!==3?recordSwitch():'')+[null,()=>historyView(visibleLogs()),statsPage,manage][tab]();if(tab===3){paintOffline();if(service&&!progress?.busy)requestSync()};return}
 let [t,n,l,p,o]=all('#filters select').map(x=>x.selectedIndex),best=$('#filters input').checked
 list=games.filter(g=>(g.name+' '+g.en).toLowerCase().includes($('#q').value.trim().toLowerCase())&&(!t||g.type===types[t-1])&&(!l||level(g)===([...levels,'未填写'])[l-1])&&(best?(n?fitsBest(g,n):!!bestRange(g.best)):(!n||g.max>=n&&(n===13||g.min<=n)))&&(!p||!!plays(g).length===(p===1)))
 if(o)list.sort((a,b)=>o===3?plays(b).length-plays(a).length:!a.weight-!b.weight||(a.weight-b.weight)*(o===1?1:-1))
@@ -112,7 +112,7 @@ el.dataset.d=d;let image=el.querySelector('img');if(image)image.onload=arrange;k
 el.style.cssText='--s:'+ [1,.86,.74,.63,.52][a]+';--r:'+(-sg*[0,35,43,49,55][a])+'deg;--l:'+ [1,.81,.58,.4,.2][a]+';z-index:'+(8-a)+';opacity:'+(a===4?0:1)+';pointer-events:'+(a===4?'none':'auto')
 }
 all('#stage .cover').forEach(e=>{if(!keep.includes(e))e.remove()});arrange()
-$('.info').innerHTML='<div class="idx">'+String(pos+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')+'</div>'+profile(current())+'<div class="actions">'+button('查看详情 · '+plays(current()).length+' 局','detail(current())')+button('＋ 记录对局','record(current())','gold')+'</div>'
+$('.info').innerHTML='<div class="idx">'+String(pos+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')+'</div>'+profile(current())+'<div class="actions">'+button('查看详情 · '+plays(current()).length+' 局','detail(current())')+button(liveSite?'＋ 本机记录':'＋ 记录对局','record(current())','gold')+'</div>'
 }
 document.onkeydown=e=>{if(!tab&&!grid&&!modal.open&&!e.target.matches('input,select')&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)}
 function profile(g){
@@ -127,9 +127,9 @@ if(g.bggRank)meta.push('<span class="rankBadge" title="'+esc(g.rankDate||g.rankS
 return '<h1>'+esc(g.name)+'</h1><div class="english">'+esc(g.en)+'</div><div class="meta">'+meta.join('')+'</div><p>'+esc(g.intro)+'</p>'}
 function show(s){modal.innerHTML=button('×','modal.close()','close')+s;modal.showModal();modal.scrollTop=0}
 function find(id){return games.find(g=>g.id===id)}
-function ref(g){return 'find(&quot;'+g.id+'&quot;)'}
-function detail(g){show('<div style="text-align:center"><div class="cover" style="width:fit-content;max-width:100%;margin:auto">'+art(g)+'</div>'+profile(g)+'<small>资料来源 · '+esc(g.source)+(g.best?'　最佳人数 · '+(g.source==='手动录入'?'手动录入':esc(g.bestSource||'BGG 2022')):'')+(g.bggRank?'　综合排名 · '+esc(g.rankDate||g.rankSource||'手动录入'):'')+'</small><div class="actions">'+button('编辑资料','edit('+ref(g)+')')+button('＋ 记录对局','record('+ref(g)+')','gold')+'</div></div>'+stats(plays(g))+'<h3>历史对局</h3>'+historyView(plays(g)))}
-function historyView(rs){return [...rs].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>'<div class="panel"><div class="row"><strong class="grow">'+esc(find(r.game)?.name||r.title)+'</strong>'+esc(r.date)+(hasTime(r)?' · '+formatDuration(r.minutes):'')+' '+esc(r.result)+'</div>'+[...r.players].sort((a,b)=>a.rank-b.rank).map(x=>'<div class="row"><span class="tag">'+(x.rank?'第 '+x.rank+' 名':'合作')+'</span><span class="grow">'+esc(x.name)+'</span>'+(x.score!==''?x.score+' 分':'')+'</div>').join('')+'<div class="row">'+button('编辑','editLog('+state.logs.indexOf(r)+')')+button('删除','removeLog('+state.logs.indexOf(r)+')','red')+'</div></div>').join('')||'<p>还没有对局。请在收藏馆选择游戏，记录第一局。</p>'}
+function ref(g){return 'find('+esc(JSON.stringify(g.id))+')'}
+function detail(g){show('<div style="text-align:center"><div class="cover" style="width:fit-content;max-width:100%;margin:auto">'+art(g)+'</div>'+profile(g)+'<small>资料来源 · '+esc(g.source)+(g.best?'　最佳人数 · '+(g.source==='手动录入'?'手动录入':esc(g.bestSource||'BGG 2022')):'')+(g.bggRank?'　综合排名 · '+esc(g.rankDate||g.rankSource||'手动录入'):'')+'</small><div class="actions">'+button('编辑资料','edit('+ref(g)+')')+button(liveSite?'＋ 本机记录':'＋ 记录对局','record('+ref(g)+')','gold')+'</div></div>'+stats(plays(g))+'<h3>'+(publicView?'公开战绩':'本机记录')+'</h3>'+historyView(plays(g)))}
+function historyView(rs,readonly=publicView){return [...rs].sort((a,b)=>b.date.localeCompare(a.date)).map(r=>'<div class="panel"><div class="row"><strong class="grow">'+esc(find(r.game)?.name||r.title)+'</strong>'+esc(r.date)+(hasTime(r)?' · '+formatDuration(r.minutes):'')+' '+esc(r.result)+'</div>'+[...r.players].sort((a,b)=>a.rank-b.rank).map(x=>'<div class="row"><span class="tag">'+(x.rank?'第 '+x.rank+' 名':'合作')+'</span><span class="grow">'+esc(x.name)+'</span>'+(x.score!==''?x.score+' 分':'')+'</div>').join('')+(readonly?'':'<div class="row">'+button('编辑','editLog('+state.logs.indexOf(r)+')')+button('删除','removeLog('+state.logs.indexOf(r)+')','red')+'</div>')+'</div>').join('')||'<p>还没有对局。请在收藏馆选择游戏，记录第一局。</p>'}
 function editLog(i){let r=state.logs[i];record(find(r.game)||{name:r.title,id:r.game},r)}
 function removeLog(i){if(confirm('删除这场对局？')){state.logs.splice(i,1);modal.close();save()}}
 function field(k,title,v='',attr=''){return '<label>'+title+'<input name="'+k+'" value="'+esc(v)+'" '+attr+'></label>'}
@@ -148,7 +148,7 @@ if(m.selectedIndex===3)x.rank=''
 if(+x.rank>players.length)return alert('名次超出人数')}
 let obj={id:r.id||uid(),game:g.id,title:g.name,date:f.elements.date.value,minutes:f.elements.minutes.value?+f.elements.minutes.value:null,mode:m.value,result:m.selectedIndex===3?f.elements.result.value:'',players}
 if(r.id)Object.assign(r,obj);else state.logs.unshift(obj)
-modal.close();save();if(!tab)detail(g)}
+publicView=false;modal.close();save();if(!tab)detail(g)}
 }
 function addPlayer(x={}){$('#players').insertAdjacentHTML('beforeend','<div class="player"><input required list="names" placeholder="玩家" value="'+esc(x.name)+'"><input type=number step=any placeholder="分数" value="'+esc(x.score)+'"><input type=number min=1 value="'+esc(x.rank)+'">'+button('×','this.parentElement.remove();quickPlayers()')+'</div>');$('form').elements.mode.onchange();quickPlayers()}
 

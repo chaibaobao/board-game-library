@@ -62,16 +62,16 @@ function statFilter(title,list,active,field){
   return '<select aria-label="'+title+'" onchange="'+field+'=this.value;render()"><option value="">'+title+'</option>'+list.map(([value,label])=>'<option value="'+esc(value)+'" '+(active===value?'selected':'')+'>'+esc(label)+'</option>').join('')+'</select>'
 }
 function statsPage(){
-  const people=playerNames(),titles=new Map(state.logs.map(r=>[r.game,find(r.game)?.name||r.title]))
+  const people=publicView?[...new Set(shared.logs.flatMap(r=>r.players.map(p=>p.name)))]:playerNames(),titles=new Map(visibleLogs().map(r=>[r.game,find(r.game)?.name||r.title]))
   if(!people.includes(chosenPlayer))chosenPlayer=''
   if(!titles.has(chosenGame))chosenGame=''
-  const rounds=state.logs.filter(r=>!chosenGame||r.game===chosenGame)
+  const rounds=visibleLogs().filter(r=>!chosenGame||r.game===chosenGame)
   const mine=rounds.filter(r=>!chosenPlayer||playedBy(r,chosenPlayer))
   const rows=standings(mine),me=rows.find(x=>x.name===chosenPlayer)
   const filters='<div class="statFilters">'+statFilter('全部玩家',people.map(n=>[n,n]),chosenPlayer,'chosenPlayer')+statFilter('全部游戏',[...titles],chosenGame,'chosenGame')+'</div>'
   const summary='<div class="metrics">'+metric('游玩局数',mine.length)+metric('已记录时长',formatDuration(durationOf(mine)))+
     (chosenPlayer?metric('胜局',me?.wins||0)+metric('个人胜率',me?pct(me.wins,me.count):'—'):metric('玩过的游戏',new Set(mine.map(r=>r.game)).size)+metric('参与玩家',rows.length))+'</div>'
-  if(!mine.length)return filters+summary+'<div class="panel"><h3>'+(state.logs.length?'这位玩家还没玩过这款游戏':'还没有对局记录')+'</h3><p>在收藏馆选择游戏，点击「记录对局」。填写各位玩家的名字后，就能查看每个人的胜率和单款游戏纪录。</p>'+button('返回收藏馆','tab=0;render()')+'</div>'
+  if(!mine.length)return filters+summary+'<div class="panel"><h3>'+(visibleLogs().length?'这位玩家还没玩过这款游戏':'还没有对局记录')+'</h3><p>在收藏馆选择游戏，点击「记录对局」。填写各位玩家的名字后，就能查看每个人的胜率和单款游戏纪录。</p>'+button('返回收藏馆','tab=0;render()')+'</div>'
   const group=new Map()
   for(const r of rounds){if(!group.has(r.game))group.set(r.game,[]);group.get(r.game).push(r)}
   const cards=[...group.entries()].filter(([,rs])=>!chosenPlayer||rs.some(r=>playedBy(r,chosenPlayer))).sort((a,b)=>b[1].length-a[1].length).map(([id,rs])=>{
