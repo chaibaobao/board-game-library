@@ -136,11 +136,8 @@ function field(k,title,v='',attr=''){return '<label>'+title+'<input name="'+k+'"
 function pick(k,title,a,v){return '<label>'+title+'<select name="'+k+'">'+options(a,v)+'</select></label>'}
 function record(g,r={}){
 let now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset())
-show('<h2>'+esc(g.name)+' · 记录对局</h2><form class="matchForm"><div class="fields matchTime">'+field('date','日期',r.date||now.toISOString().slice(0,10),'type=date required')+'<label>实际时长（分钟）<span class="minuteBox"><input name="minutes" id="actualMinutes" type="number" inputmode="numeric" min="1" step="1" placeholder="选填" value="'+esc(r.minutes)+'" aria-describedby="converted"><output id="converted" for="actualMinutes" aria-live="polite"></output></span></label></div><div class="fields scoring">'+pick('mode','计分方式',modes,r.mode||g.mode)+pick('result','团队结果',['胜利','失败'],r.result)+'</div><div id="quick"></div><div class="playerLabels"><span>玩家姓名</span><span>分数</span><span>名次</span></div><div id="players"></div><datalist id="names">'+options(playerNames())+'</datalist>'+button('＋ 添加玩家','addPlayer()')+'<div class="actions"><button class="gold">保存对局</button></div></form>')
+show('<h2>'+esc(g.name)+' · 记录对局</h2><form class="matchForm"><div class="fields matchTime">'+field('date','日期',r.date||now.toISOString().slice(0,10),'type=date required')+'<label>时长（分钟）<input name="minutes" id="actualMinutes" type="number" inputmode="numeric" min="1" step="1" placeholder="选填" value="'+esc(r.minutes)+'"></label></div><div class="fields scoring">'+pick('mode','计分方式',modes,r.mode||g.mode)+pick('result','团队结果',['胜利','失败'],r.result)+'</div><div id="quick"></div><div class="playerLabels"><span>玩家姓名</span><span>分数</span><span>名次</span></div><div id="players"></div><datalist id="names">'+options(playerNames())+'</datalist>'+button('＋ 添加玩家','addPlayer()')+'<div class="actions"><button class="gold">保存对局</button></div></form>')
 let f=$('form'),m=f.elements.mode
-const minutes=f.elements.minutes
-minutes.oninput=()=>{$('#converted').textContent=minutes.validity.valid&&minutes.value?formatDuration(minutes.value):''}
-minutes.oninput()
 m.onchange=()=>{f.elements.result.parentNode.hidden=m.value!==modes[3];all('.player').forEach(el=>{let [a,b,c]=el.querySelectorAll('input');b.required=m.selectedIndex<2;c.required=m.selectedIndex===2;c.disabled=m.selectedIndex!==2;c.placeholder=c.disabled?'自动':'名次'})}
 ;(r.players||[{name:state.personal?.name||chosenPlayer}]).forEach(addPlayer);m.onchange()
 f.onsubmit=e=>{e.preventDefault()
